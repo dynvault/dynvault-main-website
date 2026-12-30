@@ -36,7 +36,7 @@ export function SiteFooter() {
         <div className="footer-base">
           <div>
             <Image
-              src="/brand/wordmark-white.webp"
+              src="/brand/wordmark-white"
               alt={site.name}
               width={800}
               height={209}

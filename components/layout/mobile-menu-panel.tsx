@@ -3,7 +3,7 @@
 import { ArrowUpRight, X } from "lucide-react";
 import { useRef, type RefObject } from "react";
 import { ProductLink } from "@/components/product-link";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonParts } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { navLinks } from "@/lib/site";
 
@@ -56,10 +56,9 @@ export default function MobileMenuPanel({ open, onOpenChange, trigger }: MobileM
               </li>
             ))}
           </ul>
-          <Button asChild variant="white" className="w-full">
+          <Button asChild className="w-full">
             <ProductLink>
-              Explore SHASTRA
-              <ArrowUpRight aria-hidden />
+              <ButtonParts icon={<ArrowUpRight />}>Explore SHASTRA</ButtonParts>
             </ProductLink>
           </Button>
         </nav>

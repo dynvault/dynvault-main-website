@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { ProductLink } from "@/components/product-link";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonParts } from "@/components/ui/button";
 
 export function ProductLaunch() {
   return (
@@ -17,10 +17,10 @@ export function ProductLaunch() {
             Bringing intelligent monitoring and connected technology into the real world.
           </p>
           <Image
-            src="/images/shastra/tracker-cutaway.webp"
+            src="/shastra/tracker-cutaway"
             alt="SHASTRA tracker cut open to show the antenna, circuit board and battery inside its threaded body"
-            width={944}
-            height={1600}
+            width={1250}
+            height={2118}
             sizes="(min-width: 1024px) 34vw, 72vw"
             className="launch-device"
           />
@@ -29,10 +29,9 @@ export function ProductLaunch() {
               A tracker in the trunk, a gateway above the farm and an app in your hand, made to protect high-value
               trees.
             </p>
-            <Button asChild variant="white" className="mt-7">
+            <Button asChild className="mt-7">
               <ProductLink>
-                Explore SHASTRA
-                <ArrowUpRight aria-hidden className="transition-transform duration-500 ease-out-soft group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5" />
+                <ButtonParts icon={<ArrowUpRight />}>Explore SHASTRA</ButtonParts>
               </ProductLink>
             </Button>
           </div>

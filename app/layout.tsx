@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Host_Grotesk } from "next/font/google";
+import { ProductPrefetch } from "@/components/product-link";
 import { shastra, site } from "@/lib/site";
 import "./globals.css";
 
@@ -22,14 +23,6 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#02050a" };
 
-/**
- * Chromium fetches the SHASTRA document once a visitor shows intent (hover,
- * pointer down) and ignores this otherwise. Nothing is fetched on page load.
- */
-const speculationRules = JSON.stringify({
-  prefetch: [{ urls: [shastra.url], eagerness: "moderate", referrer_policy: "strict-origin" }],
-});
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={hostGrotesk.variable}>
@@ -38,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
-        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
+        <ProductPrefetch />
       </body>
     </html>
   );

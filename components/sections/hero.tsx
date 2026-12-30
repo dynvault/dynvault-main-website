@@ -1,73 +1,72 @@
 import { ArrowDown } from "lucide-react";
 import { getImageProps } from "next/image";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonParts } from "@/components/ui/button";
 
 const alt =
-  "The Dynvault mark built as a machined object: a white shell with a glowing seam, a blue glass key piece and a live circuit board inside.";
+  "The Dynvault mark as a machined metal object: polished edges, a blue glass key piece and a live circuit board inside. Lines of light run from it across a dark floor.";
 
-/** One scene, composed separately for wide and tall screens. */
-function scene(state: "off" | "on") {
-  const common = { alt: state === "on" ? alt : "", sizes: "100vw", quality: 85 };
-  const wide = getImageProps({ ...common, src: `/images/hero/wide-${state}.webp`, width: 2432, height: 1368 }).props;
-  const tall = getImageProps({ ...common, src: `/images/hero/tall-${state}.webp`, width: 1020, height: 1530 }).props;
-  return { wide, tall };
-}
+/** The same scene, lights off and lights on, framed separately for wide and tall windows. */
+const scenes = [
+  { state: "off", alt: "", priority: "low" },
+  { state: "on", alt, priority: "high" },
+] as const;
 
 export function Hero() {
   return (
-    <div id="top" className="hero-track">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-scene">
-          {(["off", "on"] as const).map((state) => {
-            const { wide, tall } = scene(state);
-            return (
-              <picture key={state}>
-                <source media="(min-width: 64rem)" srcSet={wide.srcSet} sizes="100vw" />
-                {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-                <img
-                  {...tall}
-                  loading="eager"
-                  fetchPriority={state === "off" ? "high" : "low"}
-                  className={state === "on" ? "hero-power" : undefined}
-                />
-              </picture>
-            );
-          })}
-        </div>
-        <div className="hero-content shell">
-          <h1 id="hero-title" className="hero-title">
-            <span className="hero-line">
-              <span>Where </span>
-            </span>
-            <span className="hero-line">
-              <span>hardware meets </span>
-            </span>
-            <span className="hero-line">
-              <span>intelligence.</span>
-            </span>
-          </h1>
-          <div className="hero-copy">
-            <p>
-              Dynvault brings hardware, IoT and software together to transform real-world challenges into meaningful
-              technology solutions.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3 lg:mt-8">
-              <Button asChild variant="white">
-                <a href="#products">
-                  See our latest product
-                  <ArrowDown
-                    aria-hidden
-                    className="transition-transform duration-500 ease-out-soft group-hover/button:translate-y-0.5"
+    <>
+      {/* Target for "Home". The hero itself is pinned, so a link to it would not scroll. */}
+      <div id="top" className="pointer-events-none absolute inset-x-0 top-0 h-svh" />
+      <div className="hero-track">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-scene">
+            {scenes.map((scene) => {
+              const wide = getImageProps({ src: `/hero/wide-${scene.state}`, alt: "", width: 3840, height: 2160, sizes: "100vw" });
+              const tall = getImageProps({ src: `/hero/tall-${scene.state}`, alt: "", width: 1600, height: 2600, sizes: "100vw" });
+              return (
+                <picture key={scene.state}>
+                  <source media="(min-aspect-ratio: 1/1)" srcSet={wide.props.srcSet} sizes="100vw" />
+                  <img
+                    {...tall.props}
+                    alt={scene.alt}
+                    loading="eager"
+                    fetchPriority={scene.priority}
+                    className={scene.state === "on" ? "hero-power" : undefined}
                   />
+                </picture>
+              );
+            })}
+          </div>
+          <div className="hero-content">
+            {/* Wide windows: the sentence runs through the mark, which stands where the two halves meet. */}
+            <h1 id="hero-title" className="hero-title">
+              <span className="hero-half">
+                <span className="hero-word">Where </span>
+                <span className="hero-word">hardware </span>
+              </span>
+              <span className="hero-half">
+                <span className="hero-word">meets </span>
+                <span className="hero-word">intelligence.</span>
+              </span>
+            </h1>
+            <div className="hero-foot">
+              <p>
+                Dynvault brings hardware, IoT and software together to transform real-world challenges into meaningful
+                technology solutions.
+              </p>
+              <div className="hero-actions">
+                <Button asChild>
+                  <a href="#products">
+                    <ButtonParts icon={<ArrowDown />}>See our latest product</ButtonParts>
+                  </a>
+                </Button>
+                <a href="#about" className="line-link">
+                  About Dynvault
                 </a>
-              </Button>
-              <Button asChild variant="ghost">
-                <a href="#about">About Dynvault</a>
-              </Button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   );
 }

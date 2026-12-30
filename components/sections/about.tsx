@@ -1,16 +1,39 @@
+import Image from "next/image";
+
+const statement =
+  "Dynvault is a team of like-minded thinkers, creators and engineers who believe great things happen when different perspectives come together.";
+
 export function About() {
   return (
     <section id="about" className="about" aria-labelledby="about-title">
       <div className="shell">
-        <h2 id="about-title" className="display reveal max-w-[13em]">
-          Built by curious minds. <span className="text-steel/55">Driven by meaningful ideas.</span>
-        </h2>
-        <div className="mt-12 grid gap-8 lg:mt-24 lg:grid-cols-12">
-          <p className="lede reveal lg:col-span-6 lg:col-start-4 xl:col-span-5 xl:col-start-4">
-            We&rsquo;re a team of like-minded thinkers, creators and engineers who believe great things happen when
-            different perspectives come together.
+        <div className="about-quote">
+          {/* Quotation marks cut from the blue key in the logo. */}
+          <span className="quote-mark" aria-hidden>
+            <span />
+            <span />
+          </span>
+          {/* Each word turns from grey to ink as it scrolls up the window. */}
+          <p className="about-statement">
+            {statement.split(" ").map((word, index) => (
+              <span key={index}>{`${word} `}</span>
+            ))}
           </p>
-          <div className="body-copy reveal space-y-5 lg:col-span-6 lg:col-start-4 xl:col-span-4 xl:col-start-9">
+        </div>
+        <div className="about-body">
+          <div className="about-figure">
+            <Image
+              src="/about/chip"
+              alt="Close view inside the Dynvault mark: a processor engraved with the name Dynvault, lines of light running from it across the circuit board"
+              width={2400}
+              height={1800}
+              sizes="(min-width: 64rem) 58vw, 100vw"
+            />
+          </div>
+          <div className="about-story">
+            <h2 id="about-title" className="about-title">
+              Built by curious minds. Driven by meaningful ideas.
+            </h2>
             <p>
               We explore possibilities, challenge conventional thinking and bring ideas to life through thoughtful
               engineering and technology.
