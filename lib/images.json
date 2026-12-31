@@ -1,6 +1,14 @@
 {
-  "about/chip": {
-    "hash": "69956dff",
+  "brand/wordmark-white": {
+    "hash": "4c15b557",
+    "widths": [
+      384,
+      640,
+      800
+    ]
+  },
+  "crafts/board": {
+    "hash": "408321ad",
     "widths": [
       384,
       640,
@@ -11,16 +19,8 @@
       2400
     ]
   },
-  "brand/wordmark-white": {
-    "hash": "4c15b557",
-    "widths": [
-      384,
-      640,
-      800
-    ]
-  },
-  "crafts/table": {
-    "hash": "569ee840",
+  "crafts/glass": {
+    "hash": "1fef5d83",
     "widths": [
       384,
       640,
@@ -28,20 +28,35 @@
       1200,
       1600,
       2048,
-      2560,
-      3840
+      2400
     ]
   },
-  "hero/tall-off": {
-    "hash": "8f8f1f7f",
+  "crafts/pins": {
+    "hash": "3ee06574",
     "widths": [
       384,
       640,
-      800
+      828,
+      1200,
+      1600,
+      2048,
+      2400
     ]
   },
-  "hero/tall-on": {
-    "hash": "34b015b0",
+  "crafts/wood": {
+    "hash": "7b17b002",
+    "widths": [
+      384,
+      640,
+      828,
+      1200,
+      1600,
+      2048,
+      2400
+    ]
+  },
+  "hero/tall": {
+    "hash": "7fbe6267",
     "widths": [
       384,
       640,
@@ -50,19 +65,8 @@
       1600
     ]
   },
-  "hero/wide-off": {
-    "hash": "e0a187d1",
-    "widths": [
-      384,
-      640,
-      828,
-      1200,
-      1600,
-      1920
-    ]
-  },
-  "hero/wide-on": {
-    "hash": "aee2290a",
+  "hero/wide": {
+    "hash": "a67175e5",
     "widths": [
       384,
       640,
@@ -84,8 +88,8 @@
       1250
     ]
   },
-  "signal/gateway-tall": {
-    "hash": "7e861f26",
+  "technology/data-tall": {
+    "hash": "eeda0131",
     "widths": [
       384,
       640,
@@ -94,8 +98,8 @@
       1600
     ]
   },
-  "signal/gateway-wide": {
-    "hash": "1c1a3817",
+  "technology/data-wide": {
+    "hash": "f373dc97",
     "widths": [
       384,
       640,
@@ -104,11 +108,11 @@
       1600,
       2048,
       2560,
-      3840
+      2880
     ]
   },
-  "signal/phone-tall": {
-    "hash": "9c0e0167",
+  "technology/solid-tall": {
+    "hash": "56d178cf",
     "widths": [
       384,
       640,
@@ -117,8 +121,8 @@
       1600
     ]
   },
-  "signal/phone-wide": {
-    "hash": "54bdc158",
+  "technology/solid-wide": {
+    "hash": "af83bd60",
     "widths": [
       384,
       640,
@@ -127,30 +131,7 @@
       1600,
       2048,
       2560,
-      3840
-    ]
-  },
-  "signal/trunk-tall": {
-    "hash": "f10a31fa",
-    "widths": [
-      384,
-      640,
-      828,
-      1200,
-      1600
-    ]
-  },
-  "signal/trunk-wide": {
-    "hash": "57a491bf",
-    "widths": [
-      384,
-      640,
-      828,
-      1200,
-      1600,
-      2048,
-      2560,
-      3840
+      2880
     ]
   }
 }

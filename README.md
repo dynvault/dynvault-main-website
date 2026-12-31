@@ -40,19 +40,20 @@ Masters live in `assets/images`. `npm run images` turns them into AVIF files in 
 converts an image while a visitor waits. File names change with the picture, so browsers may keep them for a year.
 
 To replace a picture, put the new master in `assets/images` under the same name and run `npm run images`.
-In code, an image is named by its path without the ending: `src="/hero/wide-on"`.
+In code, an image is named by its path without the ending: `src="/hero/wide"`.
 
-- `hero`, `about`: original renders of the Dynvault mark, modelled from measurements of `assets/icon-512.png`.
-- `signal`, `crafts`: renders of the official SHASTRA tracker model (`shastra/tracker.glb`) and stills, with the
-  app screens and CC0 bark textures from the SHASTRA website project. They are product renders, not photographs.
+- `hero`, `technology`, `crafts`: original renders of the Dynvault mark, modelled from measurements of `assets/icon-512.png`.
 - `shastra/tracker-cutaway`: cut from the official 4K still in the SHASTRA project.
 
-The hero has two versions of each scene, lights off and lights on; the page fades from one to the other.
+The tree, gateway, phone and SHASTRA homepage pictures from an earlier version are kept in `assets/archive/shastra-scenes`.
+They are not part of the site.
+
+SHASTRA is only presented in the product section. The other sections are about Dynvault.
 
 To change a scene, edit the scripts in `assets/scenes` and render with Blender 4.5:
 
 ```bash
-blender -b -P assets/scenes/hero.py   -- wide 1 "$PWD/out.png" 1 110          # wide|tall|chip, lights 1|0
+blender -b -P assets/scenes/marks.py -- hero wide "$PWD/out.png" 1 90      # hero|solid|data|board|pins|glass|wood, wide|tall
 blender -b -P assets/scenes/products.py -- table wide "$PWD/out.png" 1 90   # trunk|table|bench|phone, wide|tall
 ```
 
