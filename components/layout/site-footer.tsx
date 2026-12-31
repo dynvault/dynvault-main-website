@@ -20,7 +20,7 @@ export function SiteFooter() {
                 className="size-9 shrink-0 stroke-[1.5] transition-transform duration-500 ease-out-soft group-hover:translate-x-1 group-hover:-translate-y-1 lg:size-12"
               />
             </span>
-            <span className="text-[1.0625rem] font-medium break-all underline decoration-1 underline-offset-[6px] lg:text-xl">
+            <span className="footer-email">
               {site.email}
             </span>
           </a>

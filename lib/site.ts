@@ -15,8 +15,8 @@ export const site = {
     "http://localhost:3000",
 } as const;
 
-/** Set NEXT_PUBLIC_SHASTRA_URL when SHASTRA moves, e.g. to https://shastra.example.com/. See README.md. */
-const shastraUrl = new URL(process.env.NEXT_PUBLIC_SHASTRA_URL || "https://shastra-website-nine.vercel.app/");
+/** SHASTRA shares this site's parent domain, so browsers may load it in advance. See README.md. */
+const shastraUrl = new URL(process.env.NEXT_PUBLIC_SHASTRA_URL || "https://shastra.dynvault.in/");
 
 export const shastra = {
   origin: shastraUrl.origin,

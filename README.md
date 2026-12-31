@@ -22,7 +22,7 @@ The build writes plain files to `out` (`output: "export"` in `next.config.ts`), 
 | Build command | `npx next build` |
 | Build output directory | `out` |
 | Variable `NEXT_PUBLIC_SITE_URL` | The production address, used for canonical and share links |
-| Variable `NEXT_PUBLIC_SHASTRA_URL` | SHASTRA's address, once it leaves the Vercel address |
+| Variable `NEXT_PUBLIC_SHASTRA_URL` | Optional: replaces SHASTRA's address, `https://shastra.dynvault.in/` |
 
 Both variables are read during the build, so deploy again after changing them. `.nvmrc` sets the Node version and
 `public/_headers` the response headers. There is no server: features that need one (Next's `headers()`, server actions,

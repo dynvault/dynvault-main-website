@@ -7,9 +7,7 @@ const statement =
 export function About() {
   return (
     <section id="about" className="about" aria-labelledby="about-title">
-      {/* The key drifts in from the side and locks into the body as the statement is read. */}
-      <Mark className="about-mark" />
-      <div className="shell relative">
+      <div className="shell about-body">
         <p className="about-statement">
           {statement.split(" ").map((word, index) => (
             <Fragment key={index}>
@@ -17,6 +15,9 @@ export function About() {
             </Fragment>
           ))}
         </p>
+        {/* The key drifts in and locks into the body. Narrow windows: a picture of its own between the words.
+            Wide windows: large, behind them. */}
+        <Mark className="about-mark" />
         <div className="about-story">
           <h2 id="about-title" className="about-title">
             Built by curious minds. Driven by meaningful ideas.
