@@ -1,59 +1,57 @@
 import Image from "next/image";
+import { CraftStage } from "@/components/sections/craft-stage";
 
 const crafts = [
   {
     image: "board",
     title: "Connected hardware",
     text: "Circuit boards, sensors and enclosures designed as one object.",
-    alt: "The Dynvault mark made as a circuit board with gold traces, chips and a blue key piece",
-    tone: "dark",
+    alt: "The Dynvault mark built as a circuit board with gold traces and chips on a dark metal case",
   },
   {
     image: "pins",
     title: "Intelligent IoT systems",
     text: "Many small devices that behave like one, however far apart they are.",
-    alt: "The Dynvault mark formed by hundreds of lit pins rising together out of a field of blue ones",
-    tone: "dark",
+    alt: "The Dynvault mark formed by hundreds of blue-tipped pins standing together",
   },
   {
     image: "glass",
     title: "Software engineering",
     text: "The layer people touch, built to be clear, fast and calm.",
-    alt: "The Dynvault mark in four floating layers of glass, each carrying lines of code",
-    tone: "light",
+    alt: "The Dynvault mark in four floating layers of glass carrying lines of code",
   },
   {
     image: "wood",
     title: "Product innovation",
     text: "From first shape to finished form, refined at every step.",
-    alt: "The Dynvault mark cut from layered wood with a blue glass key, wood shavings and a pencil around it",
-    tone: "light",
+    alt: "The Dynvault mark cut from layered wood with a blue glass key piece",
   },
 ];
 
-/** One shape in four materials. */
+/** One shape in four materials: first a strip of each, then each one whole. */
 export function Crafts() {
   return (
     <section id="crafts" className="crafts" aria-labelledby="crafts-title">
-      <div className="shell crafts-intro">
-        <h2 id="crafts-title" className="display reveal">
+      <div className="crafts-intro">
+        <h2 id="crafts-title" className="reveal">
           Four crafts, one way of thinking.
         </h2>
-        <p className="body-copy reveal">
+        <p className="reveal">
           A good product needs all of them at the same table, from the first sketch to the finished thing.
         </p>
       </div>
-      <ul className="craft-grid">
+      <CraftStage crafts={crafts.map(({ image, title, text }) => ({ image, title, text }))}>
         {crafts.map((craft) => (
-          <li key={craft.image} className="craft" data-tone={craft.tone}>
-            <Image src={`/crafts/${craft.image}`} alt={craft.alt} fill sizes="(min-width: 64rem) 62vw, 130vw" />
-            <div className="craft-text">
-              <h3>{craft.title}</h3>
-              <p>{craft.text}</p>
-            </div>
-          </li>
+          <Image
+            key={craft.image}
+            src={`/crafts/${craft.image}`}
+            alt={craft.alt}
+            width={2400}
+            height={2000}
+            sizes="(min-aspect-ratio: 1/1) 65vw, 150vw"
+          />
         ))}
-      </ul>
+      </CraftStage>
     </section>
   );
 }

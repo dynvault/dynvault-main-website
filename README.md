@@ -42,7 +42,10 @@ converts an image while a visitor waits. File names change with the picture, so 
 To replace a picture, put the new master in `assets/images` under the same name and run `npm run images`.
 In code, an image is named by its path without the ending: `src="/hero/wide"`.
 
-- `hero`, `technology`, `crafts`: original renders of the Dynvault mark, modelled from measurements of `assets/icon-512.png`.
+- `hero`, `crafts`: original renders of the Dynvault mark, modelled from measurements of `assets/icon-512.png`.
+- `technology`: the parts of the Dynvault device (`real-*`) and their digital twins (`data-*`), modelled for this page. It is
+  an illustration, not a product for sale. All eight share one orthographic camera, so the page can slide them along the
+  assembly axis (`AXIS` in `components/sections/technology.tsx`).
 - `shastra/tracker-cutaway`: cut from the official 4K still in the SHASTRA project.
 
 The tree, gateway, phone and SHASTRA homepage pictures from an earlier version are kept in `assets/archive/shastra-scenes`.
@@ -53,9 +56,14 @@ SHASTRA is only presented in the product section. The other sections are about D
 To change a scene, edit the scripts in `assets/scenes` and render with Blender 4.5:
 
 ```bash
-blender -b -P assets/scenes/marks.py -- hero wide "$PWD/out.png" 1 90      # hero|solid|data|board|pins|glass|wood, wide|tall
+blender -b -P assets/scenes/layers.py -- shell "$PWD/out.png" 1 140   # shell|glass|board|case, d-shell|d-glass|d-board|d-case
+blender -b -P assets/scenes/marks.py -- hero wide "$PWD/out.png" 1 90      # hero|board|pins|glass|wood|plate, wide|tall
 blender -b -P assets/scenes/products.py -- table wide "$PWD/out.png" 1 90   # trunk|table|bench|phone, wide|tall
 ```
+
+The four craft pictures (`board`, `pins`, `glass`, `wood`) must share one camera, because the page lines strips of them up
+as one logo. Render them and `plate` (the empty set) into one folder, then run `python3 assets/scenes/clean.py folder/` to
+turn the background pure white.
 
 ## The link to SHASTRA
 

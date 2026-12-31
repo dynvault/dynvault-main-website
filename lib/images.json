@@ -8,7 +8,7 @@
     ]
   },
   "crafts/board": {
-    "hash": "408321ad",
+    "hash": "4825f95e",
     "widths": [
       384,
       640,
@@ -20,7 +20,7 @@
     ]
   },
   "crafts/glass": {
-    "hash": "1fef5d83",
+    "hash": "05ea5f41",
     "widths": [
       384,
       640,
@@ -32,7 +32,7 @@
     ]
   },
   "crafts/pins": {
-    "hash": "3ee06574",
+    "hash": "9e8f6757",
     "widths": [
       384,
       640,
@@ -44,7 +44,7 @@
     ]
   },
   "crafts/wood": {
-    "hash": "7b17b002",
+    "hash": "ba011a03",
     "widths": [
       384,
       640,
@@ -88,50 +88,84 @@
       1250
     ]
   },
-  "technology/data-tall": {
-    "hash": "eeda0131",
+  "technology/data-board": {
+    "hash": "3a7b98ec",
     "widths": [
       384,
       640,
       828,
       1200,
-      1600
+      1500
     ]
   },
-  "technology/data-wide": {
-    "hash": "f373dc97",
+  "technology/data-case": {
+    "hash": "9e632e8c",
     "widths": [
       384,
       640,
       828,
       1200,
-      1600,
-      2048,
-      2560,
-      2880
+      1500
     ]
   },
-  "technology/solid-tall": {
-    "hash": "56d178cf",
+  "technology/data-glass": {
+    "hash": "e71a6c90",
     "widths": [
       384,
       640,
       828,
       1200,
-      1600
+      1500
     ]
   },
-  "technology/solid-wide": {
-    "hash": "af83bd60",
+  "technology/data-shell": {
+    "hash": "b7ec1f63",
     "widths": [
       384,
       640,
       828,
       1200,
-      1600,
-      2048,
-      2560,
-      2880
+      1500
+    ]
+  },
+  "technology/real-board": {
+    "hash": "2f8c64ef",
+    "widths": [
+      384,
+      640,
+      828,
+      1200,
+      1500
+    ]
+  },
+  "technology/real-case": {
+    "hash": "f33a1238",
+    "widths": [
+      384,
+      640,
+      828,
+      1200,
+      1500
+    ]
+  },
+  "technology/real-glass": {
+    "hash": "8862134f",
+    "widths": [
+      384,
+      640,
+      828,
+      1200,
+      1500
+    ]
+  },
+  "technology/real-shell": {
+    "hash": "898899ce",
+    "widths": [
+      384,
+      640,
+      828,
+      1200,
+      1500
     ]
   }
 }

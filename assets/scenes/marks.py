@@ -1,5 +1,5 @@
 # The Dynvault mark in different materials.
-# blender -b -P marks.py -- hero|solid|data|board|pins|glass|wood wide|tall out.png scale samples
+# blender -b -P marks.py -- hero|solid|data|board|pins|glass|wood|plate wide|tall out.png scale samples
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from lib import _obj
@@ -88,71 +88,57 @@ elif kind in('solid','data'):
     if wide:cam((0,-14.2,2.6),(0,0,1.72),lens=66)
     else:cam((0,-14.2,2.6),(0,0,1.72),lens=72,shift=(0,.0))
 else:
-    W,H=2400,2000;at=(0,0,.2)
+    # Four crafts: same shape, same height, same light and camera, on white. "plate" is the empty set, used to
+    # divide the floor out so the background becomes exactly white.
+    W,H=2400,2000;at=(0,0,.3);T=.72;O=[]
+    s.view_settings.look='AgX - Punchy';s.view_settings.exposure=.35;world('#eaf3fc',.8);floor('#e9eef4',.6)
+    blue=mat('kb','#2f7fe6',.25,coat=.6)
     if kind=='board':
-        s.view_settings.exposure=.7;world('#2a3a50',.7);floor('#10161f',.55)
-        sm=mat('sm','#0b2036',.34,coat=.5);gold=mat('gold','#e9bd74',.22,1);M=dict(board=sm,chip=mat('chip','#0b0d12',.3,coat=.3),metal=mat('metal','#d9dde2',.22,1),trace=gold,part=mat('part','#46525f',.45),pad=gold)
-        O=[extr('b',rpath(BODY),0,.05,gold,.004),extr('b',rpath(BODY),.05,.16,sm,.006,offset=.004)]
+        sm=mat('sm','#0b2036',.34,coat=.5);gold=mat('gold','#e9bd74',.22,1);case=mat('case','#1b2430',.32,.85);M=dict(board=sm,chip=mat('chip','#0b0d12',.3,coat=.3),metal=mat('metal','#d9dde2',.22,1),trace=gold,part=mat('part','#5b6876',.45),pad=gold)
+        z=T-.13
+        O=[extr('case',rpath(BODY),0,z-.03,case,.02,seg=5),extr('rim',rpath(BODY),z-.03,z,gold,.004,offset=.012),extr('b',rpath(BODY),z,T-.02,sm,.006,offset=.004)];z=T-.02
         keep=lambda x,y:inside(BP,x,y) and dist(BP,x,y)>.13
-        O+=circuit(-1.33,-1.77,1.33,1.77,.16,M,seed=9,chip=.36,center=P(160,300),dens=1.25,tw=.0075,keep=keep);O+=circuit(.2,-1.77,1.33,.0,.16,M,seed=12,chip=.3,center=P(354,372),dens=1.3,tw=.0075,keep=lambda x,y:keep(x,y) and x>.35)
-        nrm=[]
+        O+=circuit(-1.33,-1.77,1.33,1.77,z,M,seed=9,chip=.36,center=P(160,300),dens=1.25,tw=.0075,keep=keep);O+=circuit(.2,-1.77,1.33,.0,z,M,seed=12,chip=.3,center=P(354,372),dens=1.3,tw=.0075,keep=lambda x,y:keep(x,y) and x>.35)
         for d in(.05,.075,.1):
             q=[];n=len(BP)
             for i in range(n):
                 p0,p1,p2=Vector(BP[i-1]),Vector(BP[i]),Vector(BP[(i+1)%n]);t_=(p2-p0).normalized();nn=Vector((-t_.y,t_.x));c=p1+nn*d
                 if not inside(BP,*c):c=p1-nn*d
-                q.append((c.x,c.y,.163))
+                q.append((c.x,c.y,z+.003))
             O.append(wire(q,.0062,gold,True))
-        for x,y in((158,112),(158,398),(360,398),(360,283),(230,112)):q=P(x,y);O+=[cyl(*q,.158,.075,.008,gold,48),cyl(*q,.163,.045,.006,mat('h','#05080c',.6),40)]
-        O+=[extr('k',leafpts(3),0,.05,gold,.004),extr('k',leafpts(3),.05,.16,mat('kb','#2f7fe6',.3,coat=.6),.006)]
-        area((-6,4,5),at,1.2,'#ffffff',1300,5);area((6,2,3),at,1,'#8fc6fb',700,6);area((0,-6,7),at,4,'#ffffff',260)
+        for x,y in((158,112),(158,398),(360,398),(360,283),(230,112)):q=P(x,y);O+=[cyl(*q,z-.002,.075,.008,gold,48),cyl(*q,z+.003,.045,.006,mat('h','#05080c',.6),40)]
+        O.append(extr('k',leafpts(3),0,T,blue,.03,seg=6))
     elif kind=='pins':
-        s.view_settings.exposure=.3;world('#0a1b33',.5);floor('#071425',.5,-.02);lo=mat('lo','#16385f',.42);hi=mat('hi','#dfe8f2',.2,1);tb=mat('tb','#a9d6ff',.4,emit='#8cc8ff',es=3.2);tk=mat('tk','#2f7bf5',.4,emit='#2f7bf5',es=5);tl=mat('tl','#2b5f98',.4)
-        proto={};pr=.036
-        def pin(x,y,h,m,cap):
-            for key,zz,hh,mm in((('b',m.name),0,1,m),(('c',cap.name),h,.018,cap)):
-                if key not in proto:o=cyl(0,0,-50,pr,1,mm,20,0);proto[key]=o.data
-                o=bpy.data.objects.new('p',proto[key]);bpy.context.collection.objects.link(o);o.scale=(1,1,h if key[0]=='b' else .018);o.location=(x,y,(h if key[0]=='b' else 2*h+.018)/2)
-        st=.094;ny=int(13/st/.866)
-        for j in range(-ny//2,ny//2):
-            for i in range(-70,71):
-                x=(i+(j%2)*.5)*st;y=j*st*.866
-                if abs(x)>6.4:continue
-                b_=inside(BP,x,y);l_=inside(LP,x,y);wave=.10+.05*math.sin(x*1.5+y*.8)+.04*math.sin(y*2.3-x)+R.random()*.015
-                if l_:pin(x,y,.62,hi,tk)
-                elif b_:pin(x,y,.62,hi,tb)
-                else:pin(x,y,max(.03,wave),lo,tl)
-        O=[];area((-6,4,4),at,1,'#bfe0ff',700,6);area((6,1,4),at,1,'#5f9ff5',600,6);area((0,-6,7),at,4,'#dceaff',160)
+        base=mat('base','#c9d6e4',.3,.9);st_=mat('st','#e6edf5',.18,1);tb=mat('tb','#5aa9ee',.3,coat=.5);tk=mat('tk','#2265d8',.3,coat=.5)
+        O=[extr('base',rpath(BODY),0,.1,base,.02,seg=5),extr('kbase',leafpts(3),0,.1,base,.02,seg=5)];st=.094;proto={}
+        for j in range(-24,25):
+            for i in range(-18,19):
+                x=(i+(j%2)*.5)*st;y=j*st*.866;m=None
+                if inside(LP,x,y) and dist(LP,x,y)>.03:m=tk
+                elif inside(BP,x,y) and dist(BP,x,y)>.03:m=tb
+                if not m:continue
+                for key,z0,h,r_,mm in(('s',.09,T-.19,.026,st_),(m.name,T-.1,.1,.038,m)):
+                    if key not in proto:o=cyl(0,0,-50,r_,h,mm,28,.008 if key!='s' else 0);proto[key]=o.data;o.location.z=-50;o.hide_render=True
+                    o=bpy.data.objects.new('p',proto[key]);bpy.context.collection.objects.link(o);o.location=(x,y,z0+h/2);O.append(o)
     elif kind=='glass':
-        s.view_settings.exposure=.25;s.view_settings.look='AgX - Punchy';world('#b9dcfb',.75);floor('#8cc4f6',.35)
-        sheet=mat('ac','#cfe8ff',.02,trans=1,ior=1.45);inkm=mat('ink','#08111f',.4);wh=mat('wh','#ffffff',.4,emit='#ffffff',es=.7);az=mat('az','#2f74ee',.35,emit='#2f74ee',es=.35);kg=mat('kg','#3f86f6',.02,trans=1,ior=1.45);O=[]
+        sheet=mat('ac','#dcedff',.015,trans=1,ior=1.45);kg=mat('kg','#3f86f6',.015,trans=1,ior=1.45);inkm=mat('ink','#0a1424',.4);mid=mat('mid','#7db9f4',.4);az=mat('az','#2f74ee',.35)
         for k in range(4):
-            z=.05+k*.24;O.append(extr('s',rpath(BODY),z,z+.075,sheet,.012,seg=4));O.append(extr('k',leafpts(3),z,z+.075,kg,.012,seg=4))
-            y=1.62-.02*k
+            z=.04+k*.2;O.append(extr('s',rpath(BODY),z,z+.08,sheet,.014,seg=5));O.append(extr('k',leafpts(3),z,z+.08,kg,.014,seg=5))
+            y=1.6
             while y>-1.72:
-                x=-1.22+R.choice((0,.1,.2))
+                x=-1.22+R.choice((0,.12,.24))
                 while x<1.25:
-                    w=R.choice((.08,.14,.22,.3));ok=all(inside(BP,x+w*q,y) and dist(BP,x+w*q,y)>.055 for q in(0,.5,1))
-                    if ok and R.random()<.86:O.append(box(x+w/2,y,z+.077,w,.034,.006,(inkm if k==3 else wh) if R.random()<.8 else az,.002))
-                    x+=w+.045
-                y-=.088 if k==3 else .13
-        area((-6,5,6),at,1.4,'#ffffff',1100,5);area((6,3,3),at,1,'#ffffff',700,6);area((0,-7,6),at,4,'#eaf5ff',260)
-    else:
-        s.view_settings.exposure=.2;world('#f3ece2',.55);floor('#e9e1d5',.7);O=[]
+                    w=R.choice((.1,.18,.28,.4));ok=all(inside(BP,x+w*q,y) and dist(BP,x+w*q,y)>.07 for q in(0,.5,1))
+                    if ok and R.random()<(.85 if k==3 else .4):O.append(box(x+w/2,y,z+.082,w,.036,.005,(inkm if R.random()<.7 else az) if k==3 else mid,.002))
+                    x+=w+.055
+                y-=.115
+    elif kind=='wood':
         def wood(n,c1,c2,ax):
-            m=mat(n,c1,.55);t=m.node_tree;nz=noise(m,(1.2,26,26) if ax else (26,1.2,26),.12,.012,2.2);nz.inputs['Detail'].default_value=8;cr=t.nodes.new('ShaderNodeValToRGB');cr.color_ramp.elements[0].position=.34;cr.color_ramp.elements[0].color=hexc(c2);cr.color_ramp.elements[1].position=.66;cr.color_ramp.elements[1].color=hexc(c1);t.links.new(nz.outputs['Fac'],cr.inputs['Fac']);t.links.new(cr.outputs['Color'],t.nodes['Principled BSDF'].inputs['Base Color']);return m
-        A=wood('a','#e6c79a','#c99a62',0);B=wood('b','#a8713f','#7c4d28',1)
-        for k in range(9):O.append(extr('w',rpath(BODY),k*.08,(k+1)*.08,A if k%2==0 else B,.004,offset=R.random()*.004))
-        O.append(extr('k',leafpts(2),0,.72,mat('kg','#6aa8ff',.01,trans=1,ior=1.47),.04,seg=8))
-        yl=mat('py','#2f74ee',.35,coat=.4);pt=mat('pw','#e2bd8c',.6);p=[cyl(0,0,0,.075,2.6,yl,6)];bm=bmesh.new();bmesh.ops.create_cone(bm,cap_ends=True,segments=24,radius1=.072,radius2=.012,depth=.24);p.append(_obj(bm,0,0,2.72,pt));bm=bmesh.new();bmesh.ops.create_cone(bm,cap_ends=True,segments=16,radius1=.02,radius2=.002,depth=.05);p.append(_obj(bm,0,0,2.845,mat('gr','#20242a',.5)));q=group(p);q.rotation_euler=(math.radians(90),0,math.radians(-52));q.location=(1.15,-1.9,.075)
-        for i in range(26):
-            r_=.05+R.random()*.07;n=int(20+R.random()*26);th=R.random()*6;x,y=R.uniform(-2.7,-1.5) if i%2 else R.uniform(-.7,.7),R.uniform(-2.3,-1.7) if i%2==0 else R.uniform(-1.9,.6);wire([(x+(r_-j*.0009)*math.cos(th+j*.28),y+j*.0045,.05+r_*.6+(r_-j*.0009)*math.sin(th+j*.28)) for j in range(n)],.012,A)
-        area((-6,5,5),at,1.0,'#fff0d8',1100,4);area((6,3,5),at,3,'#dbeafc',260,5);area((0,-7,7),at,5,'#ffffff',150)
+            m=mat(n,c1,.5);t=m.node_tree;nz=noise(m,(1.2,26,26) if ax else (26,1.2,26),.1,.01,2.2);nz.inputs['Detail'].default_value=8;cr=t.nodes.new('ShaderNodeValToRGB');cr.color_ramp.elements[0].position=.34;cr.color_ramp.elements[0].color=hexc(c2);cr.color_ramp.elements[1].position=.66;cr.color_ramp.elements[1].color=hexc(c1);t.links.new(nz.outputs['Fac'],cr.inputs['Fac']);t.links.new(cr.outputs['Color'],t.nodes['Principled BSDF'].inputs['Base Color']);return m
+        A=wood('a','#e9cda3','#d0a56f',0);D=wood('b','#a8713f','#7c4d28',1)
+        for k in range(9):O.append(extr('w',rpath(BODY),k*.08,(k+1)*.08,A if k%2==0 else D,.004,offset=R.random()*.003))
+        O.append(extr('k',leafpts(3),0,T,mat('kg','#6aa8ff',.01,trans=1,ior=1.47),.04,seg=8))
+    area((-6,4.5,6),at,2.2,'#ffffff',900,6);area((6,3,5),at,1.6,'#dcecff',420,6);area((0,-7,7),at,5,'#ffffff',260)
     if O:g=group(O);g.rotation_euler.z=math.radians(-20)
-    elif kind=='pins':
-        g=bpy.data.objects.new('g',None);bpy.context.collection.objects.link(g)
-        for o in bpy.data.objects:
-            if o.name.startswith('p') and o.type=='MESH' and o.location.z>-10:o.parent=g
-        g.rotation_euler.z=math.radians(-20)
-    look(0,48,14,86,(-.05,.05,.2),shift=(-.07,.07))
+    look(0,50,14,104,at,shift=(-.042,.008))
 render(out,int(W*scale),int(H*scale),samp)
