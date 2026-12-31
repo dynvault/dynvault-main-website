@@ -44,3 +44,6 @@ next-env.d.ts
 
 # earlier build output, kept for reference
 /.previous-build/
+
+# Cloudflare local preview
+/.wrangler/

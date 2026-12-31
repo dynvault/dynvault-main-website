@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cloudflare Pages serves plain files: the build writes the finished site to `out`.
+  // Response headers live in public/_headers, because there is no server to add them.
+  output: "export",
   poweredByHeader: false,
   images: {
     // Images are encoded ahead of time by scripts/build-images.mjs.
@@ -14,15 +15,6 @@ const nextConfig: NextConfig = {
   experimental: {
     // One small stylesheet: sending it inside the page saves a round trip.
     inlineCss: true,
-  },
-  async headers() {
-    return [
-      {
-        // File names change with their content, so they never go stale.
-        source: "/media/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-    ];
   },
   turbopack: {
     rules: {

@@ -1,15 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { ProductLink } from "@/components/product-link";
 import { navLinks, site } from "@/lib/site";
-
-/** Cached and refreshed daily, so the year rolls over without a redeploy. */
-async function CopyrightYear() {
-  "use cache";
-  cacheLife("days");
-  return <>{new Date().getFullYear()}</>;
-}
+import { CurrentYear } from "@/components/layout/current-year";
 
 export function SiteFooter() {
   return (
@@ -75,7 +68,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="mt-14 pb-10 text-[0.9375rem] text-white/60 lg:mt-20">
-          &copy; <CopyrightYear /> {site.legalName}. All rights reserved.
+          &copy; <CurrentYear /> {site.legalName}. All rights reserved.
         </p>
       </div>
     </footer>

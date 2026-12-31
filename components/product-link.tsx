@@ -8,18 +8,31 @@ import { shastra } from "@/lib/site";
 const LIFETIME = 4 * 60 * 1000;
 let fetchedAt = -Infinity;
 
+/** On these domains every project counts as a separate site, whatever its name. */
+const HOSTING_DOMAINS = ["pages.dev", "workers.dev", "vercel.app"];
+
+/** Browsers only open another site completely in advance when both share a parent domain. */
+function sharesDomain() {
+  const parent = new URL(shastra.url).hostname.split(".").slice(1).join(".");
+  if (!parent.includes(".") || HOSTING_DOMAINS.includes(parent)) return false;
+  return location.hostname === parent || location.hostname.endsWith(`.${parent}`);
+}
+
 /**
- * Asks the browser to fetch the SHASTRA page now, so a click opens it from
- * memory. Browsers without speculation rules ignore this and open the link as usual.
+ * Asks the browser to get SHASTRA ready now. On a shared parent domain the whole site is opened in the
+ * background, 3D model included, and a click just shows it. Otherwise only its page can be fetched ahead.
+ * Browsers without speculation rules ignore this and open the link as usual.
  */
 function fetchProductPage() {
+  const prerender = sharesDomain();
+  // A site that is already open in the background stays ready; asking again would start it over.
+  if (prerender && fetchedAt > 0) return;
   if (performance.now() - fetchedAt < LIFETIME) return;
   fetchedAt = performance.now();
   const rules = document.createElement("script");
   rules.type = "speculationrules";
-  rules.textContent = JSON.stringify({
-    prefetch: [{ urls: [shastra.url], eagerness: "immediate", referrer_policy: "strict-origin" }],
-  });
+  const rule = [{ urls: [shastra.url], eagerness: "immediate", referrer_policy: "strict-origin" }];
+  rules.textContent = JSON.stringify(prerender ? { prerender: rule } : { prefetch: rule });
   document.querySelector("script[data-product-prefetch]")?.remove();
   rules.dataset.productPrefetch = "";
   document.head.append(rules);

@@ -10,10 +10,23 @@ npm run typecheck
 npm run build && npm start
 ```
 
-## Before going live
+`npm start` serves the finished build with Cloudflare's own local server, including `public/_headers`.
 
-- Set `NEXT_PUBLIC_SITE_URL` to the production address (used for canonical and share links).
-- Check the contact details and links in `lib/site.ts`.
+## Hosting on Cloudflare Pages
+
+The build writes plain files to `out` (`output: "export"` in `next.config.ts`), which is what Cloudflare Pages serves.
+
+| Setting in Cloudflare | Value |
+| --- | --- |
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | `npx next build` |
+| Build output directory | `out` |
+| Variable `NEXT_PUBLIC_SITE_URL` | The production address, used for canonical and share links |
+| Variable `NEXT_PUBLIC_SHASTRA_URL` | SHASTRA's address, once it leaves the Vercel address |
+
+Both variables are read during the build, so deploy again after changing them. `.nvmrc` sets the Node version and
+`public/_headers` the response headers. There is no server: features that need one (Next's `headers()`, server actions,
+Cache Components, on-demand image resizing) do not work here. Check the contact details in `lib/site.ts` before going live.
 
 ## Where things are
 
@@ -23,7 +36,7 @@ npm run build && npm start
 | `app/globals.css` | Colours, type, shapes, responsive layout and CSS motion |
 | `components/sections/` | One file per homepage section |
 | `components/layout/nav-links.tsx` | Floating nav links and the marker that follows the current section |
-| `components/product-link.tsx` | Every link to SHASTRA, and the prefetch that makes it open faster |
+| `components/product-link.tsx` | Every link to SHASTRA, and the loading of SHASTRA in advance |
 | `assets/` | Original brand files, untouched, plus `scenes/` (below) |
 
 ## Design system
@@ -67,8 +80,13 @@ turn the background pure white.
 
 ## The link to SHASTRA
 
-A second after this page has loaded, `components/product-link.tsx` asks the browser to fetch the SHASTRA page (about
-21 KB), so a click opens it from memory. It is refreshed on hover once it is a few minutes old. Chrome and Edge support
-this; other browsers open the link normally.
+Soon after this page has loaded, `components/product-link.tsx` asks the browser to get SHASTRA ready. How much a browser
+may load depends on the two addresses:
 
-A site may only prefetch another site's page, not its styles, scripts or 3D models. Those still load after the click.
+- **Same parent domain** (`example.com` and `shastra.example.com`): Chrome and Edge open the whole SHASTRA site in the
+  background, 3D model included, and a click shows it. SHASTRA must send the header
+  `Supports-Loading-Mode: credentialed-prerender`. The two can be separate Cloudflare Pages projects.
+- **Different domains**, which includes any two `*.pages.dev` or `*.vercel.app` addresses: only the SHASTRA page itself
+  (about 21 KB) is fetched. Styles, scripts and 3D models load after the click.
+
+Other browsers open the link normally.

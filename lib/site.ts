@@ -10,14 +10,17 @@ export const site = {
   /** Set NEXT_PUBLIC_SITE_URL once the production domain is known. */
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"),
+    // Set by Cloudflare Pages during the build.
+    process.env.CF_PAGES_URL ??
+    "http://localhost:3000",
 } as const;
 
+/** Set NEXT_PUBLIC_SHASTRA_URL when SHASTRA moves, e.g. to https://shastra.example.com/. See README.md. */
+const shastraUrl = new URL(process.env.NEXT_PUBLIC_SHASTRA_URL || "https://shastra-website-nine.vercel.app/");
+
 export const shastra = {
-  origin: "https://shastra-website-nine.vercel.app",
-  url: "https://shastra-website-nine.vercel.app/",
+  origin: shastraUrl.origin,
+  url: shastraUrl.href,
 } as const;
 
 export const navLinks = [
