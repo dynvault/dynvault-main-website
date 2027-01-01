@@ -1,4 +1,4 @@
-# Dynvault website
+# Dynvault main website
 
 Next.js (App Router), React, strict TypeScript, Tailwind CSS, shadcn-style components on Radix UI. Motion is plain CSS.
 
