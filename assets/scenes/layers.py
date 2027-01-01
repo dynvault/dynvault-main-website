@@ -4,6 +4,8 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from lib import _obj
+from pcb import Board,pcbmats,slab,mounts
+from functools import lru_cache
 from mathutils import Matrix,geometry
 from bpy_extras.object_utils import world_to_camera_view
 a=sys.argv[sys.argv.index('--')+1:];kind,out,scale,samp=a[0],a[1],float(a[2]),int(a[3])
@@ -67,12 +69,15 @@ BP=[P(*p) for p in rpath(BODY)];LP=[P(*p) for p in leafpts(3)];HP=[P(*p) for p i
 SCREWS=[(158,112),(236,103),(158,398),(354,395),(364,279)]
 BATT=(*P(160,262),.40,1.72);COIL=P(292,366)
 x0,y1=P(191,147);x1,y0=P(321,364);CHIP=((x0+x1)/2-.02,(y0+y1)/2-.28)
-def board_parts(M,z):
-    keep=lambda x,y:inside(HP,x,y) and dist(HP,x,y)>.09 and all(math.hypot(x-P(*q)[0],y-P(*q)[1])>.13 for q in SCREWS)
-    o=circuit(-1.25,-1.69,1.25,1.69,z,M,seed=11,chip=.5,center=CHIP,dens=1.7,tw=.0066,keep=keep)
-    for cx,cy,ch,sd in((*P(158,190),.27,3),(*P(340,330),.24,5),(*P(220,398),.2,8)):
-        o+=circuit(cx-.6,cy-.6,cx+.6,cy+.6,z,M,seed=sd,chip=ch,center=(cx,cy),dens=0,tw=.0058,keep=lambda x,y:keep(x,y) and max(abs(x-CHIP[0]),abs(y-CHIP[1]))>.36)
-    return o
+def device_board():
+    """One layout for both pictures: the real board and its digital twin."""
+    H_=[P(*q) for q in SCREWS]
+    @lru_cache(None)
+    def keep(x,y,m):return inside(HP,x,y) and dist(HP,x,y)>m and all(math.hypot(x-a,y-b)>.1+m*.4 for a,b in H_)
+    b=Board(-1.25,-1.69,1.25,1.69,keep,11)
+    b.ic(*CHIP,12,.055,'DYNVAULT');b.ic(-.98,.62,6,.05,'DV');b.ic(.8,-.72,6,.05,'DV');b.ic(-.4,-1.4,5,.045,'DV',(0,2),size=.2)
+    b.block('shield',-.52,1.16,.42,.38,.07,mark='DYNVAULT');b.block('xtal',-.62,-.08,.2,.1,.05,'Y');b.block('coil',.34,.74,.26,.26,.1,'L');b.block('elko',.34,.36,.24,.24,.18,'C');b.block('tant',.1,-1.44,.22,.13,.075,'C');b.block('conn',.56,-1.5,.38,.12,.08,'J',n=8);b.block('led',-1.14,-.95,.045,.08,.035,'D')
+    b.fill(170,9000);b.route();b.wires(50);b.stitch();return b
 def coil(n=9):return [[(COIL[0]+(.1+.024*k)*1.5*math.copysign(abs(math.cos(t))**.55,math.cos(t)),COIL[1]+(.1+.024*k)*math.copysign(abs(math.sin(t))**.55,math.sin(t))) for t in(j/90*2*math.pi for j in range(90))] for k in range(n)]
 
 if kind=='shell':
@@ -88,13 +93,7 @@ elif kind=='glass':
     p=extr('plate',rpath(BODY),-.02,.05,ac,.012,seg=6);O.append(p);segs([[(v.x,v.y,.055) for v in inset(even(BP,.012),.05)]],.017,ring,True)
     O.append(extr('leaf',leafpts(),-.06,.42,glass,.04,seg=10));O.append(extr('lg',leafpts(7),-.075,-.062,mat('gl','#2f7bf5',.5,emit='#2e7cf6',es=1.1),.002))
 elif kind=='board':
-    gold=mat('gold','#eabf78',.2,1);sm=mat('sm','#0c2745',.32,coat=.6);M=dict(board=sm,chip=mat('chip','#0c0e13',.28,coat=.4),metal=mat('metal','#dfe3e8',.2,1),trace=mat('tr','#d8a95c',.24,1),part=mat('part','#596777',.4),pad=gold)
-    O+=[extr('edge',rpath(HULL),0,.055,gold,.004,offset=.006),extr('b',rpath(HULL),.006,.06,sm,.004)];z=.06;O+=board_parts(M,z)
-    segs([[(v.x,v.y,z+.002) for v in inset(even(HP,.012),d)] for d in(.035,.055)],.0052,gold,True)
-    for q in SCREWS:q=P(*q);O+=[cyl(*q,z-.002,.078,.006,gold,48),cyl(*q,z+.003,.046,.004,mat('h','#04070c',.7),40)]
-    text('DYNVAULT',CHIP[0],CHIP[1]+.03,z+.051,.07,mat('ct','#c6dcf2',.5))
-    can=brushed('can','#d5dbe2',.3,(200,4,4));q=P(222,120);O.append(box(*q,z,.42,.34,.07,can,.012));q=P(300,190);O.append(box(*q,z,.2,.16,.09,M['metal'],.01))
-    for i in range(8):O.append(box(P(322,0)[0]+(i-3.5)*.045,P(0,402)[1],z,.026,.1,.03,gold,.002))
+    M=pcbmats();z=.06;O+=slab(rpath(HULL),0,z,M)+device_board().draw(z,M)+mounts([P(*q) for q in SCREWS],z,M)
 elif kind=='case':
     metal=brushed('shell','#cfd7e0',.3);inn=mat('inn','#1c2735',.4,.8);cop=mat('cop','#e3935c',.22,1)
     c=cut(extr('case',rpath(HULL),-.44,-.1,metal,.03,seg=6,offset=-.05),extr('hole',rpath(HULL),-.37,.2,metal,.004,offset=.015));O.append(c)
@@ -124,17 +123,15 @@ else:
             if inside(LP,x,y):k.append((x,y,R.uniform(-.05,.41)))
         dots(k,.0062,B_);
     elif kind=='d-board':
-        M=dict(board=D_,chip=mat('chip'),metal=mat('metal'),trace=S_,part=mat('part'),pad=W_);pr=board_parts(M,.06);L=[];L2=[]
-        for o in pr:
-            n=o.data.materials[0].name
-            if n in('s','w'):O.append(o);continue
-            if n.startswith('metal'):bpy.data.objects.remove(o);continue
-            v=[Vector(c) for c in o.bound_box];mw=Matrix.Translation(o.location)@Matrix.Rotation(o.rotation_euler.z,4,'Z');v=[mw@c for c in v]
-            for i,j in((0,1),(1,2),(2,3),(3,0),(4,5),(5,6),(6,7),(7,4),(0,4),(1,5),(2,6),(3,7)):(L2 if n.startswith('chip') else L).append([tuple(v[i]),tuple(v[j])])
-            bpy.data.objects.remove(o)
+        pr=device_board();L=[];L2=[]
+        for big,v in pr.boxes(.06):
+            for i,j in((0,1),(1,2),(2,3),(3,0),(4,5),(5,6),(6,7),(7,4),(0,4),(1,5),(2,6),(3,7)):(L2 if big else L).append([v[i],v[j]])
+        for p in pr.pads:
+            if p['pin']:dx,dy=p['d'];L2.append([(p['x']-dx*.03,p['y']-dy*.03,.07),(p['x']+dx*.02,p['y']+dy*.02,.07)])
+        segs([[(x,y,.064) for x,y in p] for p,_ in pr.tracks],.0042,S_);dots([(x,y,.064) for x,y,r in pr.vias if r>.015],.014,W_)
         segs(L,.0032,B_);segs(L2,.0052,W_);segs([ring(even(HP,.012),z) for z in(0,.06)],.006,W_,True);segs([ring(inset(even(HP,.012),.05),.06)],.003,B_,True)
         text('DYNVAULT',CHIP[0],CHIP[1]+.03,.112,.07,W_)
-        for q in SCREWS:q=P(*q);segs([[(q[0]+r*math.cos(t/40*2*math.pi),q[1]+r*math.sin(t/40*2*math.pi),.06) for t in range(40)] for r in(.046,.078)],.004,S_,True)
+        for q in SCREWS:q=P(*q);segs([[(q[0]+r*math.cos(t/40*2*math.pi),q[1]+r*math.sin(t/40*2*math.pi),.06) for t in range(40)] for r in(.037,.064)],.004,S_,True)
         g=[(i*.06,j*.06,.03) for i in range(-24,25) for j in range(-30,31)];dots([p for p in g if inside(HP,p[0],p[1]) and dist(HP,p[0],p[1])>.03],.0045,D_)
     elif kind=='d-case':
         OP=[P(*p) for p in rpath(HULL)];ev=even(OP,.012);segs([ring(ev,z) for z in(-.44,-.1)],.0075,W_,True);segs([ring(ev,z) for z in(-.355,-.27,-.185)],.003,S_,True)

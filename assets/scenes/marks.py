@@ -3,6 +3,8 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from lib import _obj
+from pcb import *
+from functools import lru_cache
 a=sys.argv[sys.argv.index('--')+1:];kind,shape,out,scale,samp=a[0],a[1],a[2],float(a[3]),int(a[4]);wide=shape=='wide'
 s=reset();s.cycles.max_bounces=12;s.cycles.adaptive_threshold=.01;R=random.Random(4)
 def noise(m,sc,st,dist=.01,scale=3):
@@ -21,14 +23,28 @@ def dist(poly,x,y):
         a,b=poly[i-1],poly[i];vx,vy=b[0]-a[0],b[1]-a[1];L=vx*vx+vy*vy or 1e-9;k=max(0,min(1,((x-a[0])*vx+(y-a[1])*vy)/L));d=min(d,math.hypot(x-a[0]-k*vx,y-a[1]-k*vy))
     return d
 BP=[P(*p) for p in rpath(BODY)];LP=[P(*p) for p in leafpts(3)]
+def hero_board(x0,y0,x1,y1):
+    b=Board(x0,y0,x1,y1,lambda x,y,m:x0+m<x<x1-m and y0+m<y<y1-m,5)
+    b.ic(-.04,-.34,10,.055,'DYNVAULT');b.ic(-.36,.34,4,.045,'DV',(0,2),size=.18);b.block('xtal',-.47,-.02,.2,.1,.05,'Y')
+    b.block('coil',-.42,.78,.24,.24,.1,'L');b.block('elko',-.1,.84,.24,.24,.24,'C');b.block('tant',.44,-.96,.2,.12,.075,'C');b.ic(.34,.56,7,.05,'DV');b.block('led',-.57,-.95,.045,.08,.035,'D')
+    b.fill(60);b.route();b.wires(26);b.stitch();return b
+CHOLES=((158,112),(158,398),(360,398),(360,283),(230,112))
+def craft_board():
+    H_=[P(*q) for q in CHOLES]
+    @lru_cache(None)
+    def keep(x,y,m):return inside(BP,x,y) and dist(BP,x,y)>m and all(math.hypot(x-a,y-b)>.1+m*.4 for a,b in H_)
+    b=Board(-1.33,-1.77,1.33,1.77,keep,9)
+    b.ic(-.98,-.46,7,.055,'DYNVAULT');b.ic(.98,-.9,6,.05,'DV');b.ic(-.1,-1.42,5,.045,'DV',(0,2),size=.2);b.block('shield',-.98,.56,.34,.42,.07,mark='DYNVAULT');b.block('conn',-.66,1.5,.38,.12,.08,'J',n=8)
+    b.block('coil',-.56,-1.42,.24,.24,.1,'L');b.block('elko',.36,-1.42,.24,.24,.22,'C');b.block('xtal',-.98,.08,.2,.1,.05,'Y');b.block('tant',.98,-.55,.2,.12,.075,'C');b.block('led',-.05,1.25,.045,.08,.035,'D')
+    b.fill(110,12000);b.route(1.1);b.wires(50);b.stitch();return b
 def full(lit=1.5,shell='#e6ebf1',rough=.27):
     metal=mat('shell',shell,rough,1);noise(metal,(4,420,4),.05);polish=mat('polish','#f4f8fc',.07,1);dark=mat('dark','#0a0f18',.3,.7);core=mat('core','#78b9f2',.4,emit='#5fb0f5',es=5*lit);glass=mat('leaf','#7fb4ff',.01,trans=1,ior=1.47)
     O=[extr('back',rpath(BODY),-.38,-.03,metal,.03,seg=6),extr('front',rpath(BODY),.03,.36,metal,.02,seg=6),extr('face',rpath(BODY),.3,.385,polish,.022,seg=6),extr('inlay',rpath(BODY),.34,.392,metal,.004,offset=.03),extr('core',rpath(BODY),-.05,.05,core,.004,offset=.03),extr('tray',rpath([(186,142,16),(326,142,14),(326,369,18),(186,369,18)]),-.32,-.22,dark,.01)]
-    M=boardmats(ts=1.5*lit,tr='#6db6f7',sub='#07101d');x0,y1=P(191,147);x1,y0=P(321,364);c=((x0+x1)/2-.05,(y0+y1)/2-.32)
-    O.append(box((x0+x1)/2,(y0+y1)/2,-.22,x1-x0+.05,y1-y0+.05,.05,M['board'],.005));O+=circuit(x0,y0,x1,y1,-.17,M,seed=5,chip=.44,center=c,dens=1.9,tw=.0062)
-    f=bpy.data.curves.new('t','FONT');f.body='DYNVAULT';f.size=.062;f.space_character=1.25;f.align_x='CENTER';f.extrude=.002;fp='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-    if os.path.exists(fp):f.font=bpy.data.fonts.load(fp)
-    tx=bpy.data.objects.new('t',f);tx.location=(c[0],c[1]-.02,-.119);bpy.context.collection.objects.link(tx);f.materials.append(mat('ct','#a9c6e4',.5));O.append(tx)
+    M=pcbmats()
+    for k,col in(('mask','#09307c'),('gap','#051843'),('track','#1950ae')): # less gloss down in the window, where the board would only mirror the bright shell
+        I=M[k].node_tree.nodes['Principled BSDF'].inputs;I['Base Color'].default_value=hexc(col);I['Coat Weight'].default_value=.08;I['Specular IOR Level'].default_value=.22;I['Roughness'].default_value=.45
+    x0,y1=P(191,147);x1,y0=P(321,364);z=-.17
+    O+=slab([(256+100*X,254-100*Y) for X,Y in((x0-.025,y1+.025),(x1+.025,y1+.025),(x1+.025,y0-.025),(x0-.025,y0-.025))],z-.06,z,M);O+=hero_board(x0,y0,x1,y1).draw(z,M)
     for x,y in((170,116),(354,386),(158,386),(354,281)):q=P(x,y);O+=[cyl(*q,.386,.05,.012,polish,48,.003),cyl(*q,.399,.026,.002,dark,6)]
     O.append(extr('leaf',leafpts(),-.1,.4,glass,.04,seg=8));O.append(extr('lg',leafpts(6),-.165,-.15,mat('gl','#2f7bf5',.5,emit='#2e7cf6',es=1.2*lit),.002));return O
 def floor(col,rough,z=0,coat=0):
@@ -94,19 +110,9 @@ else:
     s.view_settings.look='AgX - Punchy';s.view_settings.exposure=.35;world('#eaf3fc',.8);floor('#e9eef4',.6)
     blue=mat('kb','#2f7fe6',.25,coat=.6)
     if kind=='board':
-        sm=mat('sm','#0b2036',.34,coat=.5);gold=mat('gold','#e9bd74',.22,1);case=mat('case','#1b2430',.32,.85);M=dict(board=sm,chip=mat('chip','#0b0d12',.3,coat=.3),metal=mat('metal','#d9dde2',.22,1),trace=gold,part=mat('part','#5b6876',.45),pad=gold)
-        z=T-.13
-        O=[extr('case',rpath(BODY),0,z-.03,case,.02,seg=5),extr('rim',rpath(BODY),z-.03,z,gold,.004,offset=.012),extr('b',rpath(BODY),z,T-.02,sm,.006,offset=.004)];z=T-.02
-        keep=lambda x,y:inside(BP,x,y) and dist(BP,x,y)>.13
-        O+=circuit(-1.33,-1.77,1.33,1.77,z,M,seed=9,chip=.36,center=P(160,300),dens=1.25,tw=.0075,keep=keep);O+=circuit(.2,-1.77,1.33,.0,z,M,seed=12,chip=.3,center=P(354,372),dens=1.3,tw=.0075,keep=lambda x,y:keep(x,y) and x>.35)
-        for d in(.05,.075,.1):
-            q=[];n=len(BP)
-            for i in range(n):
-                p0,p1,p2=Vector(BP[i-1]),Vector(BP[i]),Vector(BP[(i+1)%n]);t_=(p2-p0).normalized();nn=Vector((-t_.y,t_.x));c=p1+nn*d
-                if not inside(BP,*c):c=p1-nn*d
-                q.append((c.x,c.y,z+.003))
-            O.append(wire(q,.0062,gold,True))
-        for x,y in((158,112),(158,398),(360,398),(360,283),(230,112)):q=P(x,y);O+=[cyl(*q,z-.002,.075,.008,gold,48),cyl(*q,z+.003,.045,.006,mat('h','#05080c',.6),40)]
+        case=mat('case','#1b2430',.32,.85);M=pcbmats();z=T-.02
+        O=[extr('case',rpath(BODY),0,z-.085,case,.02,seg=5)]+slab(rpath(BODY),z-.085,z,M)
+        O+=craft_board().draw(z,M)+mounts([P(*q) for q in CHOLES],z,M)
         O.append(extr('k',leafpts(3),0,T,blue,.03,seg=6))
     elif kind=='pins':
         base=mat('base','#c9d6e4',.3,.9);st_=mat('st','#e6edf5',.18,1);tb=mat('tb','#5aa9ee',.3,coat=.5);tk=mat('tk','#2265d8',.3,coat=.5)

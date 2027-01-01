@@ -6,13 +6,10 @@ export const site = {
     "We bring hardware, IoT and software together to transform real-world challenges into meaningful technology solutions.",
   /** Published on the SHASTRA website. */
   email: "connect.dynvault@gmail.com",
+  phone: { display: "+91 78990 33043", href: "tel:+917899033043" },
   linkedin: "https://www.linkedin.com/company/dynvault/",
-  /** Set NEXT_PUBLIC_SITE_URL once the production domain is known. */
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    // Set by Cloudflare Pages during the build.
-    process.env.CF_PAGES_URL ??
-    "http://localhost:3000",
+  /** The production address: canonical URL and social previews. NEXT_PUBLIC_SITE_URL replaces it at build time. */
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://dynvault.in",
 } as const;
 
 /** SHASTRA shares this site's parent domain, so browsers may load it in advance. See README.md. */

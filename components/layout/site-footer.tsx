@@ -38,7 +38,7 @@ export function SiteFooter() {
             />
             <p className="mt-5 text-white/70">Hardware, IoT and software, built as one.</p>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:gap-20">
+          <nav aria-label="Footer" className="grid grid-cols-[minmax(0,1fr)_minmax(max-content,1fr)] gap-10 sm:gap-20">
             <ul className="space-y-1">
               {navLinks.slice(0, 4).map((link) => (
                 <li key={link.href}>
@@ -60,8 +60,8 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${site.email}`} className="footer-link">
-                  Email
+                <a href={site.phone.href} className="footer-link whitespace-nowrap">
+                  {site.phone.display}
                 </a>
               </li>
             </ul>

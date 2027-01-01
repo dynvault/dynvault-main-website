@@ -8,7 +8,7 @@
     ]
   },
   "crafts/board": {
-    "hash": "4825f95e",
+    "hash": "a57606ae",
     "widths": [
       384,
       640,
@@ -56,7 +56,7 @@
     ]
   },
   "hero/tall": {
-    "hash": "7fbe6267",
+    "hash": "8c51f5cf",
     "widths": [
       384,
       640,
@@ -66,7 +66,7 @@
     ]
   },
   "hero/wide": {
-    "hash": "a67175e5",
+    "hash": "9cff250d",
     "widths": [
       384,
       640,
@@ -79,7 +79,7 @@
     ]
   },
   "shastra/tracker-cutaway": {
-    "hash": "45723bfd",
+    "hash": "23eb8037",
     "widths": [
       384,
       640,
@@ -89,7 +89,7 @@
     ]
   },
   "technology/data-board": {
-    "hash": "3a7b98ec",
+    "hash": "1c2c2993",
     "widths": [
       384,
       640,
@@ -129,7 +129,7 @@
     ]
   },
   "technology/real-board": {
-    "hash": "2f8c64ef",
+    "hash": "4d39d43f",
     "widths": [
       384,
       640,
