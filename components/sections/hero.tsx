@@ -16,7 +16,7 @@ export function Hero() {
             <source media="(min-aspect-ratio: 1/1)" srcSet={wide.props.srcSet} sizes="100vw" />
             <img
               {...tall.props}
-              alt="The Dynvault mark as a large metal object lying on a sky-blue surface, with a blue glass key piece and a live circuit board inside"
+              alt="The Dynvault mark as a large metal object lying on a soft blue surface, with a blue glass key piece and a live circuit board inside"
               loading="eager"
               fetchPriority="high"
             />

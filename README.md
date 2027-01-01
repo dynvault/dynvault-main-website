@@ -41,7 +41,10 @@ Cache Components, on-demand image resizing) do not work here. Check the contact 
 
 ## Design system
 
-- **Colour:** white and ink (`#080b12`) carry the page; sky (`#78b9f2`) and the logo blue are accents.
+- **Colour:** the brand palette in `dynvault-assets/DYNVAULT_Colour_Palette_Complete.pdf` (owner's decision, 2027-01-02). White, Ink
+  (`#1e1f2b`) and Onyx (`#1e2124`) carry the page, Cornflower (`#4e8af7`) is the accent, and its lighter tints appear in gradients only.
+  The names are at the top of `app/globals.css`; do not use other values. Pictures follow it too: run a new picture
+  through `assets/scenes/brandblue.py` once, so its blues get the Cornflower hue.
 - **Buttons:** a white body and a blue key, slightly apart, that lock together on hover, focus and press.
 - **Motion:** entrances and scroll effects are CSS and only add movement. Without support for scroll
   timelines, or with reduced motion on, all content is simply visible.
@@ -84,7 +87,8 @@ turn the background pure white.
 The hero and `real-board` get a colour finish after rendering:
 
 ```bash
-python3 assets/scenes/grade.py wide.png assets/images/hero/wide.webp 1.58 1.05 -4      # the same for tall
+python3 assets/scenes/grade.py wide.png assets/images/hero/wide.webp 1.6 1.06 1
+python3 assets/scenes/grade.py tall.png assets/images/hero/tall.webp 1.5 1.04 9
 python3 assets/scenes/grade.py board.png assets/images/technology/real-board.webp 1.2 1 0
 ```
 

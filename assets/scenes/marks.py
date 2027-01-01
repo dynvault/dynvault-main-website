@@ -38,7 +38,7 @@ def craft_board():
     b.block('coil',-.56,-1.42,.24,.24,.1,'L');b.block('elko',.36,-1.42,.24,.24,.22,'C');b.block('xtal',-.98,.08,.2,.1,.05,'Y');b.block('tant',.98,-.55,.2,.12,.075,'C');b.block('led',-.05,1.25,.045,.08,.035,'D')
     b.fill(110,12000);b.route(1.1);b.wires(50);b.stitch();return b
 def full(lit=1.5,shell='#e6ebf1',rough=.27):
-    metal=mat('shell',shell,rough,1);noise(metal,(4,420,4),.05);polish=mat('polish','#f4f8fc',.07,1);dark=mat('dark','#0a0f18',.3,.7);core=mat('core','#78b9f2',.4,emit='#5fb0f5',es=5*lit);glass=mat('leaf','#7fb4ff',.01,trans=1,ior=1.47)
+    metal=mat('shell',shell,rough,1);noise(metal,(4,420,4),.05);polish=mat('polish','#f4f8fc',.07,1);dark=mat('dark','#0a0f18',.3,.7);core=mat('core','#7fa6fa',.4,emit='#4e8af7',es=5*lit);glass=mat('leaf','#7fa6fa',.01,trans=1,ior=1.47)
     O=[extr('back',rpath(BODY),-.38,-.03,metal,.03,seg=6),extr('front',rpath(BODY),.03,.36,metal,.02,seg=6),extr('face',rpath(BODY),.3,.385,polish,.022,seg=6),extr('inlay',rpath(BODY),.34,.392,metal,.004,offset=.03),extr('core',rpath(BODY),-.05,.05,core,.004,offset=.03),extr('tray',rpath([(186,142,16),(326,142,14),(326,369,18),(186,369,18)]),-.32,-.22,dark,.01)]
     M=pcbmats()
     for k,col in(('mask','#09307c'),('gap','#051843'),('track','#1950ae')): # less gloss down in the window, where the board would only mirror the bright shell
@@ -53,15 +53,15 @@ def look(dx,el,dist_,lens,at=(0,0,0),**k):
     e=math.radians(el);z=math.radians(dx);cam((at[0]+dist_*math.cos(e)*math.sin(z),at[1]-dist_*math.cos(e)*math.cos(z),at[2]+dist_*math.sin(e)),at,lens=lens,**k)
 W,H=(3840,2160) if wide else (1600,2600)
 if kind=='hero':
-    s.view_settings.exposure=.3;s.view_settings.look='AgX - Punchy';world('#a9d3fa',.75);floor('#7dbbf4',.42)
+    s.view_settings.exposure=.3;s.view_settings.look='AgX - Punchy';world('#b9ceff',.75);floor('#86adfa',.42)
     g=group(full(1.7,'#e3e9f0',.2));g.location=(0,0,.4);g.rotation_euler.z=math.radians(-24)
     area((-7,5.5,4.2),(0,0,.3),1.0,'#ffffff',1700,5);area((6.5,2,3.4),(0,0,.3),.8,'#ffffff',900,6);area((-3,-8,8),(0,0,0),5,'#ffffff',900);area((0,16,14),(0,4,0),14,'#ffffff',3800,8)
     # dark cards the metal can reflect; the camera never sees them
     for x,y,z,w,h,rx in((-2.4,11,1.2,3.6,9,0),(3.6,12,1.5,2.2,9,0),(-6,-7,.2,5,2.2,0),(5,-7,.2,3,1.6,0)):
         o=box(x,y,z,w,.02,h,mat('flag','#0a1a30',1),0)
         o.visible_camera=False;o.visible_shadow=False;o.visible_diffuse=False;o.visible_transmission=False
-    if wide:look(0,51,13.5,75,(-.02,0,.3),shift=(-.245,.022))
-    else:look(0,38,15,90,(-.02,0,.3),shift=(-.03,.33))
+    if wide:look(0,51,13.5,62,(-.02,0,.3),shift=(-.262,.022))
+    else:look(0,38,15,74,(-.02,0,.3),shift=(-.035,.32))
 elif kind in('solid','data'):
     s.view_settings.exposure=.25;world('#0a1526',.22)
     if kind=='solid':O=full(1.3)

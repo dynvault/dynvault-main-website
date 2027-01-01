@@ -1,13 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #080b12;
-  --midnight: #0b1220;
-  --steel: #263d5b;
-  --slate: #4a5b73;
-  --sky: #78b9f2;
-  --azure: #4e8cf5;
-  --mist: #f4f7fb;
+  /* The brand palette: dynvault-assets/DYNVAULT_Colour_Palette_Complete. Use these names, never other values. */
+  --ink: #1e1f2b;
+  --cornflower: #4e8af7;
+  --midnight: #20262f;
+  --onyx: #1e2124;
+  --footer: #202426;
+  --lavender: #f0eeff;
+  --deepest: #0e0f12;
+  /* Text and lines */
+  --graphite: #636363;
+  --grey: #767676;
+  --rules: #aaaaaa;
+  --ash: #b9b9b9;
+  --silver: #9b9b9b;
+  /* Tints of Cornflower, for gradients only */
+  --deep-blue: #2f5fc4;
+  --light-cornflower: #7fa6fa;
+  --periwinkle: #9dbbff;
+  --pale-blue: #b9ceff;
 
   /* One large corner, taken from the blue piece in the logo. */
   --leaf: clamp(4.5rem, 11vw, 11rem);
@@ -19,12 +31,10 @@
 
 @theme inline {
   --color-ink: var(--ink);
-  --color-midnight: var(--midnight);
-  --color-steel: var(--steel);
-  --color-slate: var(--slate);
-  --color-sky: var(--sky);
-  --color-azure: var(--azure);
-  --color-mist: var(--mist);
+  --color-cornflower: var(--cornflower);
+  --color-onyx: var(--onyx);
+  --color-ash: var(--ash);
+  --color-silver: var(--silver);
   --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
   --ease-out-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
@@ -54,11 +64,11 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--azure);
+    outline: 2px solid var(--cornflower);
     outline-offset: 4px;
   }
   ::selection {
-    background: var(--sky);
+    background: var(--cornflower);
     color: var(--ink);
   }
 }
@@ -90,7 +100,7 @@
     letter-spacing: -0.02em;
   }
   .body-copy {
-    color: var(--slate);
+    color: var(--graphite);
     font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
     line-height: 1.55;
     max-width: 34em;
@@ -149,7 +159,7 @@
     width: var(--height);
     margin-left: 4px;
     overflow: hidden;
-    background: var(--sky);
+    background: var(--cornflower);
     border-radius: 3px 10px 10px 3px;
   }
   .btn-key svg { width: calc(var(--height) * 0.36); height: auto; }
@@ -193,14 +203,14 @@
     width: 100%;
     padding: 0.375rem;
     color: #fff;
-    background: rgb(9 14 24 / 0.88);
+    background: color-mix(in srgb, var(--onyx) 90%, transparent);
     -webkit-backdrop-filter: blur(20px) saturate(1.6);
     backdrop-filter: blur(20px) saturate(1.6);
     border-radius: 1rem;
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.1),
       inset 0 1px 0 rgb(255 255 255 / 0.16),
-      0 1.25rem 2.5rem -1rem rgb(2 5 10 / 0.55);
+      0 1.25rem 2.5rem -1rem color-mix(in srgb, var(--deepest) 45%, transparent);
   }
   .nav-marker {
     position: absolute;
@@ -231,9 +241,9 @@
     letter-spacing: -0.04em;
     font-weight: 500;
   }
-  .menu-link:active { color: var(--sky); }
+  .menu-link:active { color: var(--cornflower); }
   .menu-foot { display: grid; gap: 0.75rem; }
-  .menu-email { padding-block: 0.625rem; color: rgb(255 255 255 / 0.74); }
+  .menu-email { padding-block: 0.625rem; color: var(--ash); }
 
   .nav-link {
     position: relative;
@@ -242,7 +252,7 @@
     height: 2.5rem;
     padding-inline: 1.05rem;
     font-size: 0.9375rem;
-    color: rgb(255 255 255 / 0.76);
+    color: var(--ash);
     transition: color 0.3s;
   }
   .nav-link:hover,
@@ -257,7 +267,7 @@
     min-height: 42rem;
     max-height: 90rem;
     overflow: clip;
-    background: #a5cdf2;
+    background: var(--pale-blue);
     color: var(--ink);
   }
   .hero-scene,
@@ -314,13 +324,13 @@
     height: min(104vw, 34rem);
     margin: 3.5rem calc(var(--gutter) * -1) 0;
     padding-block: 3.25rem;
-    background: linear-gradient(215deg, #d5eafd, #a5cdf2 55%, var(--sky));
+    background: linear-gradient(215deg, var(--pale-blue), var(--periwinkle) 55%, var(--light-cornflower));
     color: #fff;
     border-bottom-left-radius: calc(var(--leaf) * 1.3);
   }
   .about-statement,
   .about-story { position: relative; z-index: 1; }
-  .mark-key { fill: var(--azure); }
+  .mark-key { fill: var(--cornflower); }
   .about-statement {
     font-size: clamp(1.75rem, 7.9vw, 2.875rem);
     line-height: 1.1;
@@ -352,7 +362,7 @@
 
   /* Product launch */
   .launch {
-    background: radial-gradient(60% 46% at 50% 78%, #1c3a5f 0%, #0d1828 48%, var(--ink) 100%);
+    background: radial-gradient(60% 46% at 50% 78%, color-mix(in srgb, var(--deep-blue) 50%, transparent), transparent), linear-gradient(var(--onyx), var(--midnight));
     color: #fff;
     padding-block: 5.5rem 5rem;
     overflow: clip;
@@ -385,14 +395,14 @@
     letter-spacing: -0.025em;
   }
   .launch-action > p {
-    color: rgb(255 255 255 / 0.74);
+    color: var(--ash);
     font-size: 1.0625rem;
     line-height: 1.55;
   }
 
   /* Technology: a device and its digital twin, taken apart together. The rules here show the finished,
      opened state; the scroll timeline further down plays the way there. */
-  .twin { background: #eaf1f8; color: var(--ink); }
+  .twin { background: var(--lavender); color: var(--ink); }
   .twin-track { position: relative; }
   /* Tall windows: the words scroll by and only the picture is pinned. */
   .twin-pin { display: contents; }
@@ -410,12 +420,12 @@
     font-size: clamp(1.0625rem, 1.3vw, 1.4375rem);
     line-height: 1.45;
     letter-spacing: -0.01em;
-    color: #33445a;
+    color: var(--graphite);
     text-wrap: pretty;
   }
   .twin {
     /* Width of one part, and the line between the two worlds on tall windows. */
-    --w: min(62vw, 31svh);
+    --w: min(62vw, 29svh);
     --split: 53svh;
     /* When each step of the scroll plays, and where things start from. */
     --dark: contain 24% contain 46%;
@@ -432,12 +442,12 @@
     position: relative;
     height: 100svh;
     overflow: clip;
-    background: linear-gradient(#eaf1f8, #fbfdff 30%, #dce7f2);
+    background: linear-gradient(var(--lavender), #fff 30%, var(--lavender));
   }
   .twin-dark {
     position: absolute;
     inset: var(--split) 0 -2px;
-    background: radial-gradient(70% 80% at 60% 60%, #0c1f3d, #060c18 75%);
+    background: radial-gradient(70% 80% at 60% 60%, color-mix(in srgb, var(--deep-blue) 40%, transparent), transparent 75%), var(--onyx);
   }
   .twin-device {
     position: absolute;
@@ -446,8 +456,8 @@
     aspect-ratio: 15 / 17;
     margin: calc(var(--w) * -0.567) 0 0 calc(var(--w) * -0.5);
   }
-  .twin-real { top: calc(2.4rem + var(--split) / 2); color: rgb(60 90 125 / 0.45); }
-  .twin-data { top: calc(50svh + var(--split) / 2); color: rgb(120 185 242 / 0.4); }
+  .twin-real { top: calc(2.4rem + var(--split) / 2); color: var(--rules); }
+  .twin-data { top: calc(50svh + var(--split) / 2); color: color-mix(in srgb, var(--cornflower) 50%, transparent); }
   .twin-device img {
     position: absolute;
     inset: 0;
@@ -469,18 +479,18 @@
     height: 5px;
     border-radius: 3px;
     rotate: -15.6deg;
-    background: linear-gradient(90deg, transparent, #4e8cf5 70%, #a9d4ff);
+    background: linear-gradient(90deg, transparent, var(--cornflower) 70%, var(--pale-blue));
   }
   .twin-caption {
     position: absolute;
     z-index: 5;
     right: var(--gutter);
-    font-size: clamp(1rem, 1.7vw, 2rem);
+    font-size: clamp(0.875rem, 1.3vw, 1.625rem);
     line-height: 1.1;
     letter-spacing: -0.03em;
     font-weight: 500;
   }
-  .twin-caption-real { bottom: calc(100svh - var(--split) + 1rem); }
+  .twin-caption-real { bottom: calc(100svh - var(--split) + 0.75rem); }
   .twin-caption-data { bottom: 1.25rem; color: #fff; }
 
   /* Crafts: one shape, four materials, on plain white. The pictures share a camera, so strips of them line up. */
@@ -499,7 +509,7 @@
     font-size: clamp(1.0625rem, 1.35vw, 1.375rem);
     line-height: 1.42;
     letter-spacing: -0.01em;
-    color: var(--slate);
+    color: var(--graphite);
     text-wrap: balance;
   }
   .craft-track { position: relative; height: 335svh; }
@@ -549,7 +559,7 @@
   }
   /* The height leaves room for one open sentence, so the logo never jumps. */
   .craft-list { position: relative; z-index: 2; min-height: 17.25rem; padding: 0 var(--gutter) 1rem; }
-  .craft-item { position: relative; border-top: 1px solid #d9e2ec; color: var(--slate); transition: color 0.4s; }
+  .craft-item { position: relative; border-top: 1px solid var(--rules); color: var(--graphite); transition: color 0.4s; }
   .craft-item[data-current] { color: var(--ink); }
   /* The line above the current craft fills in. */
   .craft-item::before {
@@ -557,7 +567,7 @@
     position: absolute;
     inset: -2px 0 auto;
     height: 3px;
-    background: var(--azure);
+    background: var(--cornflower);
     scale: 0 1;
     transform-origin: 0 50%;
     transition: scale 0.7s var(--ease-out-soft);
@@ -578,7 +588,7 @@
 
   /* Footer */
   .footer {
-    background: linear-gradient(var(--ink), var(--midnight) 55%, #14294a);
+    background: radial-gradient(70% 60% at 100% 100%, color-mix(in srgb, var(--deep-blue) 50%, transparent), transparent), var(--footer);
     color: #fff;
     padding-top: 5.5rem;
     overflow: clip;
@@ -592,6 +602,7 @@
     gap: 3rem;
   }
   .footer-leaf {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -599,23 +610,31 @@
     min-height: 15rem;
     margin-right: calc(var(--bleed) * -1);
     padding: 1.5rem var(--bleed) 1.75rem 1.5rem;
-    background: linear-gradient(215deg, #d5eafd, var(--sky) 45%, var(--azure));
+    background: linear-gradient(215deg, var(--pale-blue), var(--light-cornflower) 45%, var(--cornflower));
     color: var(--ink);
     border-bottom-left-radius: calc(var(--leaf) * 1.3);
     text-align: left;
   }
-  .footer-email {
+  .footer-contact {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
     padding-left: calc(var(--leaf) * 0.4);
     font-size: clamp(0.8125rem, 4.7vw, 1.25rem);
     font-weight: 500;
     letter-spacing: -0.01em;
     white-space: nowrap;
+  }
+  .footer-contact a {
+    padding-block: 0.375rem;
     text-decoration: underline 1px;
     text-underline-offset: 6px;
   }
-  .footer-leaf:focus-visible {
-    outline-color: #fff;
-  }
+  .footer-contact a:hover { text-decoration-thickness: 2px; }
+  .footer-contact a:focus-visible { outline-color: var(--ink); }
+  /* The whole panel writes an email; the phone number lies above it. */
+  .footer-email::after { content: ""; position: absolute; inset: 0; }
+  .footer-phone { position: relative; z-index: 1; }
   .footer-base {
     display: grid;
     gap: 3.5rem;
@@ -627,11 +646,11 @@
     gap: 0.35rem;
     padding-block: 0.5rem;
     font-size: 1.0625rem;
-    color: rgb(255 255 255 / 0.85);
+    color: #fff;
     transition: color 0.3s;
   }
   .footer-link:hover {
-    color: var(--sky);
+    color: var(--cornflower);
   }
 
   /* Tablet */
@@ -656,22 +675,20 @@
     .nav-island { width: min(62rem, 100% - 2 * var(--gutter)); }
 
     .about { padding-block: 10.5rem 9rem; }
-    .about-body { display: block; }
+    /* The mark has a column of its own beside the statement; the story runs below both. */
+    .about-body { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(3rem, 7vw, 8rem); }
     .about-mark {
-      position: absolute;
-      top: 6rem;
-      right: var(--bleed);
-      width: min(40vw, 46rem);
+      width: min(25vw, 50svh, 27rem);
       height: auto;
       margin: 0;
       padding: 0;
       background: none;
-      color: #d6e9fc;
+      color: var(--lavender);
       border-radius: 0;
       overflow: visible;
     }
-    .about-statement { max-width: 17em; font-size: clamp(1.75rem, 3.7vw, 4.5rem); line-height: 1.12; }
-    .about-story { grid-template-columns: repeat(12, 1fr); column-gap: 2rem; margin-top: 8rem; }
+    .about-statement { grid-column: auto; max-width: 17em; font-size: clamp(1.75rem, 3.7vw, 3.5rem); line-height: 1.12; }
+    .about-story { grid-column: 1 / -1; grid-template-columns: repeat(12, 1fr); column-gap: 2rem; margin-top: clamp(3.5rem, 9svh, 6rem); }
     .about-story > * { grid-column: span 4; }
 
     .launch { padding-block: 10rem 9rem; }
@@ -690,7 +707,8 @@
     .footer { padding-top: 0; }
     .footer-top { grid-template-columns: 1fr 44%; }
     .footer-statement { padding-top: 10rem; font-size: clamp(2.625rem, 7vw, 7.25rem); }
-    .footer-email { padding-left: calc(var(--leaf) * 0.5); }
+    /* Side by side; the number moves below only where the panel is too narrow for both. */
+    .footer-contact { display: flex; flex-wrap: wrap; gap: 0.5rem clamp(1.5rem, 2.5vw, 3rem); padding-left: clamp(0rem, 5vw - 3rem, 4rem); font-size: clamp(1rem, 1.25vw, 1.25rem); }
     .footer-leaf { min-height: 40rem; margin-left: 0; padding: 10rem var(--bleed) 5rem 4rem; }
     .footer-base { margin-top: 8rem; }
   }
@@ -703,9 +721,8 @@
 }
 
 /* Hero, side by side: words on the left, the mark on the right.
-   The picture always keeps its shape, so the mark is never cropped or covered. */
+   The picture has free space around the mark, so the mark stays clear of the navigation and the words. */
 @media (min-aspect-ratio: 1/1) {
-  .hero-scene { inset: 0 0 0 auto; width: auto; height: 100%; aspect-ratio: 16 / 9; mask-image: linear-gradient(90deg, transparent, #000 30%); }
   .hero-content {
     align-items: flex-start;
     justify-content: center;
@@ -719,7 +736,12 @@
   .hero-actions { justify-content: flex-start; margin-top: clamp(1rem, 4svh, 2.5rem); }
 }
 @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 16/9) {
-  .hero-scene { inset: auto 0 0; width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 25%); }
+  .hero-scene { inset: 50% 0 auto; height: auto; aspect-ratio: 16 / 9; translate: 0 -50%; mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); }
+}
+
+/* Very wide, low windows: the whole height of the picture stays in view. */
+@media (min-aspect-ratio: 2/1) {
+  .hero-scene { inset: 0 0 0 auto; width: auto; aspect-ratio: 16 / 9; mask-image: linear-gradient(90deg, transparent, #000 30%); }
 }
 
 /* Crafts, wide windows: the four crafts stand in a row. */
@@ -743,8 +765,8 @@
 /* Technology, wide windows: physical left, digital right, words in the free corner. */
 @media (min-aspect-ratio: 1/1) {
   .twin {
-    --w: min(32vw, 51svh);
-    --middle: 59%;
+    --w: min(30vw, 46svh);
+    --middle: 58%;
     --dark: contain 6% contain 38%;
     --arrive: contain 20% contain 44%;
     --part: contain 38% contain 82%;
@@ -759,11 +781,11 @@
   .twin-text { position: absolute; z-index: 6; inset: 0 auto auto 0; transform-origin: 0 0; padding: clamp(5.5rem, 13svh, 9rem) 0 0 var(--gutter); }
   .twin-text h2 { max-width: 10em; font-size: min(3.9vw, 6.6svh); }
   .twin-text p { margin-top: min(1.1rem, 2svh); max-width: 24em; font-size: clamp(0.875rem, min(1.2vw, 2.1svh), 1.5rem); }
-  .twin-stage { background: linear-gradient(115deg, #fbfdff, #dfe9f4); }
+  .twin-stage { background: linear-gradient(115deg, #fff, var(--lavender)); }
   .twin-dark { inset: 0 0 0 50%; }
   .twin-real { left: calc(50% - var(--w) * 0.73); top: calc(var(--middle) + var(--w) * 0.2); }
   .twin-data { left: calc(50% + var(--w) * 0.73); top: calc(var(--middle) - var(--w) * 0.2); }
-  .twin-caption { bottom: clamp(1rem, 4.5svh, 3rem); }
+  .twin-caption { bottom: clamp(0.875rem, 3svh, 2.25rem); }
   .twin-caption-real { right: calc(50% + var(--gutter)); }
 }
 
@@ -807,6 +829,12 @@
   .hero .btn { --height: 3.375rem; }
   .hero-lead { margin-top: 0.9rem; font-size: 1rem; }
   .hero-actions { margin-top: 1rem; }
+}
+
+/* The smallest phones */
+@media (max-width: 21.5rem) {
+  .hero .btn, .launch .btn { --height: 3.125rem; font-size: 1rem; }
+  .hero .hero-lead { font-size: 1rem; }
 }
 
 /* Phones on their side */
@@ -921,7 +949,7 @@
 @keyframes lock-in { from { transform: translate(-95%, -70%) rotate(-38deg); } }
 
 @keyframes drop-in { from { opacity: 0; translate: 0 -1.5rem; } }
-@keyframes ink-in { from { color: #8291a5; } }
+@keyframes ink-in { from { color: var(--grey); } }
 @keyframes twin-text { from { translate: 0 16svh; scale: 1.28; } }
 @keyframes twin-dark { from { translate: var(--dark-from); } }
 @keyframes twin-real { from { translate: var(--real-from); scale: var(--real-scale); } }

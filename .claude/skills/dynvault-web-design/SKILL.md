@@ -17,14 +17,14 @@ This is an original brand experience. Use references for design principles, neve
 
 - Brand: Dynvault
 - Core areas: Hardware, IoT, connected devices, software, intelligent systems, product engineering.
-- Brand palette: sky blue, deep near-black, white, and restrained blue gradients.
+- Brand palette: Ink, Onyx, white, Cornflower blue and its tints (`dynvault-assets/DYNVAULT_Colour_Palette_Complete.pdf`).
 - Suggested starting tokens (refine after checking the existing assets):
-  - Sky: `#78B9F2`
-  - Deep navy: `#0B1220`
-  - Ink: `#080B12`
+  - Cornflower (accent): `#4E8AF7`
+  - Onyx and Midnight (dark sections): `#1E2124`, `#20262F`
+  - Ink: `#1E1F2B`
   - White: `#FFFFFF`
-  - Muted surface: `#F4F7FB`
-  - Steel blue: `#263D5B`
+  - Lavender mist (soft surface): `#F0EEFF`
+  - Gradients only: `#2F5FC4`, `#7FA6FA`, `#9DBBFF`, `#B9CEFF`
 - Do not make every section blue. Use white and near-black as the primary surfaces; use sky blue as a precise accent.
 - Gradients should be subtle, atmospheric, and purposeful—not generic purple/blue AI blobs.
 - Tone: confident, human, curious, engineering-led, clear, and ambitious. Avoid inflated claims and startup clichés.

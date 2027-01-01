@@ -7,7 +7,7 @@ export function ProductLaunch() {
   return (
     <section id="products" className="launch" aria-labelledby="shastra-title">
       <div className="shell relative">
-        <p className="text-center text-[0.9375rem] font-medium tracking-[0.08em] text-sky">OUR LATEST INNOVATION</p>
+        <p className="text-center text-[0.9375rem] font-medium tracking-[0.08em] text-cornflower">OUR LATEST INNOVATION</p>
         <h2 id="shastra-title" className="mt-5 text-center lg:mt-7">
           <span className="block text-[1.75rem] font-medium tracking-[-0.03em] lg:text-[2.75rem]">Introducing </span>
           <span className="launch-name">SHASTRA.</span>

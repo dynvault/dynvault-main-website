@@ -8,7 +8,7 @@
     ]
   },
   "crafts/board": {
-    "hash": "a57606ae",
+    "hash": "b1b17ee6",
     "widths": [
       384,
       640,
@@ -20,7 +20,7 @@
     ]
   },
   "crafts/glass": {
-    "hash": "05ea5f41",
+    "hash": "db4782dd",
     "widths": [
       384,
       640,
@@ -32,7 +32,7 @@
     ]
   },
   "crafts/pins": {
-    "hash": "9e8f6757",
+    "hash": "6829889f",
     "widths": [
       384,
       640,
@@ -44,7 +44,7 @@
     ]
   },
   "crafts/wood": {
-    "hash": "ba011a03",
+    "hash": "505c6017",
     "widths": [
       384,
       640,
@@ -56,7 +56,7 @@
     ]
   },
   "hero/tall": {
-    "hash": "8c51f5cf",
+    "hash": "7dfc5667",
     "widths": [
       384,
       640,
@@ -66,7 +66,7 @@
     ]
   },
   "hero/wide": {
-    "hash": "9cff250d",
+    "hash": "483f8ec5",
     "widths": [
       384,
       640,
@@ -79,7 +79,7 @@
     ]
   },
   "shastra/tracker-cutaway": {
-    "hash": "23eb8037",
+    "hash": "7dace4b7",
     "widths": [
       384,
       640,
@@ -89,7 +89,7 @@
     ]
   },
   "technology/data-board": {
-    "hash": "1c2c2993",
+    "hash": "8b09f976",
     "widths": [
       384,
       640,
@@ -99,7 +99,7 @@
     ]
   },
   "technology/data-case": {
-    "hash": "9e632e8c",
+    "hash": "6f28e4b2",
     "widths": [
       384,
       640,
@@ -109,7 +109,7 @@
     ]
   },
   "technology/data-glass": {
-    "hash": "e71a6c90",
+    "hash": "3c56d21e",
     "widths": [
       384,
       640,
@@ -119,7 +119,7 @@
     ]
   },
   "technology/data-shell": {
-    "hash": "b7ec1f63",
+    "hash": "64febae5",
     "widths": [
       384,
       640,
@@ -129,7 +129,7 @@
     ]
   },
   "technology/real-board": {
-    "hash": "4d39d43f",
+    "hash": "5aeb1fee",
     "widths": [
       384,
       640,
@@ -139,7 +139,7 @@
     ]
   },
   "technology/real-case": {
-    "hash": "f33a1238",
+    "hash": "cda1eeb9",
     "widths": [
       384,
       640,
@@ -149,7 +149,7 @@
     ]
   },
   "technology/real-glass": {
-    "hash": "8862134f",
+    "hash": "0407d326",
     "widths": [
       384,
       640,
@@ -159,7 +159,7 @@
     ]
   },
   "technology/real-shell": {
-    "hash": "898899ce",
+    "hash": "c52e5b70",
     "widths": [
       384,
       640,
