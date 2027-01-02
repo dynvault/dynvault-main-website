@@ -13,7 +13,7 @@ const contacts = [
 export function SiteFooter() {
   return (
     <footer id="contact" className="footer">
-      <div className="shell">
+      <div className="shell footer-main">
         <div className="footer-top">
           <h2 className="display footer-statement">
             Bring us a problem worth{" "}
@@ -71,7 +71,12 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <BigWordmark />
+      </div>
+
+      <div className="footer-panel">
+        <div className="shell">
+          <BigWordmark />
+        </div>
       </div>
     </footer>
   );

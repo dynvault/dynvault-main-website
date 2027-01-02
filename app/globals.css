@@ -205,9 +205,7 @@
     width: 100%;
     padding: 0.375rem;
     color: #fff;
-    background: color-mix(in srgb, var(--onyx) 90%, transparent);
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
-    backdrop-filter: blur(20px) saturate(1.6);
+    background: var(--deepest);
     border-radius: 1rem;
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.1),
@@ -254,12 +252,11 @@
     height: 2.5rem;
     padding-inline: 1.05rem;
     font-size: 0.9375rem;
-    color: var(--ash);
+    color: #fff;
     transition: color 0.3s;
   }
-  .nav-link:hover,
-  .nav-link[aria-current] {
-    color: #fff;
+  .nav-link:hover:not([aria-current]) {
+    color: var(--light-cornflower);
   }
 
   /* Hero */
@@ -362,9 +359,15 @@
     position: relative;
   }
 
+  /* The dark ground of the product launch and the footer: onyx, lit by deep blue from --glow down the section. */
+  .launch,
+  .footer {
+    background: radial-gradient(60% 46% at 50% var(--glow), color-mix(in srgb, var(--deep-blue) 50%, transparent), transparent), linear-gradient(var(--onyx), var(--midnight));
+  }
+
   /* Product launch */
   .launch {
-    background: radial-gradient(60% 46% at 50% 78%, color-mix(in srgb, var(--deep-blue) 50%, transparent), transparent), linear-gradient(var(--onyx), var(--midnight));
+    --glow: 78%;
     color: #fff;
     padding-block: 5.5rem 5rem;
     overflow: clip;
@@ -588,12 +591,21 @@
   .craft-text p { overflow: hidden; font-size: clamp(1rem, 1.2vw, 1.25rem); line-height: 1.4; letter-spacing: -0.01em; }
   .craft-text p::after { content: ""; display: block; height: 0.9rem; }
 
-  /* Footer: the palette's own colours for it (Footer, White, Cornflower, Ash grey), flat. The one idea: the symbol's blue piece is the
+  /* Footer: on the product launch's ground, its light rising from behind the white panel. The one idea: the symbol's blue piece is the
      missing piece. It falls into place as the full stop of the headline, then twice more in the big wordmark. */
-  .footer { background: var(--footer); color: #fff; overflow-x: clip; view-timeline-name: --footer; }
-  .footer .shell { padding-block: 5.5rem 1.25rem; }
+  .footer { --glow: 74%; color: #fff; overflow-x: clip; view-timeline-name: --footer; }
+  .footer-main { padding-top: 5.5rem; }
   .footer-stop { display: inline-block; width: 0.19em; margin-left: 0.11em; vertical-align: baseline; color: var(--cornflower); }
-  .footer-word { display: block; width: 100%; height: auto; margin-top: 3.5rem; overflow: visible; fill: #fff; }
+  /* The same closing arc as on the SHASTRA site: one large corner, taken from the symbol. Change both together. */
+  .footer-panel {
+    margin-top: 3.5rem;
+    padding-block: clamp(3rem, 5vw, 5.5rem) clamp(1.5rem, 2.5vw, 2.75rem);
+    border-top-left-radius: clamp(4.5rem, 11vw, 11rem);
+    background: #fff;
+    color: var(--ink);
+    overflow: clip;
+  }
+  .footer-word { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
   .key-piece { fill: var(--cornflower); transform-box: fill-box; transform-origin: center; transition: translate 0.5s var(--ease-out-soft), rotate 0.5s var(--ease-out-soft); }
   @media (hover: hover) {
     .footer-word:hover .key-piece { translate: 16px -26px; rotate: 14deg; }
@@ -683,11 +695,12 @@
     .launch-action > p { font-size: 1.1875rem; }
 
 
-    .footer .shell { padding-block: 7.5rem 1.5rem; }
+    .footer { --glow: 60%; }
+    .footer-main { padding-top: 7.5rem; }
     .footer-base { margin-top: clamp(4rem, 11svh, 8rem); }
     .footer-nav { column-gap: clamp(5rem, 9vw, 10rem); }
     .footer-legal { font-size: 0.875rem; }
-    .footer-word { margin-top: 2.5rem; }
+    .footer-panel { margin-top: 4rem; }
   }
 }
 
