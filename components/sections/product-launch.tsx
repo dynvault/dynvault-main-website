@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { ProductLink } from "@/components/product-link";
+import { ShastraMark } from "@/components/shastra-mark";
 import { Button, ButtonParts } from "@/components/ui/button";
 
 export function ProductLaunch() {
@@ -31,7 +31,7 @@ export function ProductLaunch() {
             </p>
             <Button asChild className="mt-7">
               <ProductLink>
-                <ButtonParts icon={<ArrowUpRight />}>Explore SHASTRA</ButtonParts>
+                <ButtonParts icon={<ShastraMark />}>Explore SHASTRA</ButtonParts>
               </ProductLink>
             </Button>
           </div>

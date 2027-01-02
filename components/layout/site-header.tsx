@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { ProductLink } from "@/components/product-link";
+import { ShastraMark } from "@/components/shastra-mark";
 import { Button, ButtonParts } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { MobileMenu } from "./mobile-menu";
@@ -24,7 +24,7 @@ export function SiteHeader() {
         <NavLinks />
         <Button asChild size="sm" className="max-lg:hidden">
           <ProductLink>
-            <ButtonParts icon={<ArrowUpRight />}>Explore SHASTRA</ButtonParts>
+            <ButtonParts icon={<ShastraMark />}>Explore SHASTRA</ButtonParts>
           </ProductLink>
         </Button>
         <MobileMenu />

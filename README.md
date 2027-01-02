@@ -103,4 +103,15 @@ may load depends on the two addresses:
 - **Different domains**, which includes any two `*.pages.dev` or `*.vercel.app` addresses: only the SHASTRA page itself
   (about 21 KB) is fetched. Styles, scripts and 3D models load after the click.
 
-Other browsers open the link normally.
+Safari and Firefox cannot do this. On a shared parent domain they fetch SHASTRA's files into the cache instead, 3D included on
+large screens, from the list its build writes (`/preload.json`).
+
+### Crossing over
+
+A click on any link to SHASTRA lets the SHASTRA mark leave the button, grow in the background and slide to the place it has in
+SHASTRA's hero, while this page slides away; then the page changes and SHASTRA carries on from the same picture. This half is `lib/cross-over.ts` and "Crossing over" in
+`app/globals.css`, the other is `src/lib/arrival.ts` in the SHASTRA project. Both hold the same place, size and ground, so
+change them together, and publish both sites together. With reduced motion, or in a new tab, the link simply opens.
+
+To try it locally, build this site with `NEXT_PUBLIC_SHASTRA_URL=http://shastra.dyn.localhost:3000/`, serve SHASTRA on port
+3000 and open this site at `http://dyn.localhost:<port>/`. Build again without the variable afterwards.

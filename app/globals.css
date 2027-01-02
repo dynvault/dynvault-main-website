@@ -163,6 +163,8 @@
     border-radius: 3px 10px 10px 3px;
   }
   .btn-key svg { width: calc(var(--height) * 0.36); height: auto; }
+  /* The SHASTRA mark fills its box less than an arrow does. */
+  .btn-key svg[viewBox^="115"] { width: calc(var(--height) * 0.42); }
   .btn-sm .btn-key { margin-left: 3px; }
   .btn:active .btn-key { background: #fff; }
   .btn:active .btn-key,
@@ -586,71 +588,43 @@
   .craft-text p { overflow: hidden; font-size: clamp(1rem, 1.2vw, 1.25rem); line-height: 1.4; letter-spacing: -0.01em; }
   .craft-text p::after { content: ""; display: block; height: 0.9rem; }
 
-  /* Footer */
-  .footer {
-    background: radial-gradient(70% 60% at 100% 100%, color-mix(in srgb, var(--deep-blue) 50%, transparent), transparent), var(--footer);
-    color: #fff;
-    padding-top: 5.5rem;
-    overflow: clip;
+  /* Footer: the palette's own colours for it (Footer, White, Cornflower, Ash grey), flat. The one idea: the symbol's blue piece is the
+     missing piece. It falls into place as the full stop of the headline, then twice more in the big wordmark. */
+  .footer { background: var(--footer); color: #fff; overflow-x: clip; view-timeline-name: --footer; }
+  .footer .shell { padding-block: 5.5rem 1.25rem; }
+  .footer-stop { display: inline-block; width: 0.19em; margin-left: 0.11em; vertical-align: baseline; color: var(--cornflower); }
+  .footer-word { display: block; width: 100%; height: auto; margin-top: 3.5rem; overflow: visible; fill: #fff; }
+  .key-piece { fill: var(--cornflower); transform-box: fill-box; transform-origin: center; transition: translate 0.5s var(--ease-out-soft), rotate 0.5s var(--ease-out-soft); }
+  @media (hover: hover) {
+    .footer-word:hover .key-piece { translate: 16px -26px; rotate: 14deg; }
   }
-  .footer-statement {
-    max-width: 8em;
-    font-size: clamp(2.375rem, 12.4vw, 4.5rem);
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .footer-stop { animation: piece-in cubic-bezier(0.3, 0, 0.2, 1) both; animation-timeline: --footer; animation-range: entry 22% entry 62%; }
+      .footer-word { view-timeline-name: --word; }
+      .key-piece { animation: piece-lock cubic-bezier(0.3, 0, 0.2, 1) both; animation-timeline: --word; animation-range: entry 25% entry 100%; }
+    }
   }
-  .footer-top {
-    display: grid;
-    gap: 3rem;
-  }
-  .footer-leaf {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 3.5rem;
-    min-height: 15rem;
-    margin-right: calc(var(--bleed) * -1);
-    padding: 1.5rem var(--bleed) 1.75rem 1.5rem;
-    background: linear-gradient(215deg, var(--pale-blue), var(--light-cornflower) 45%, var(--cornflower));
-    color: var(--ink);
-    border-bottom-left-radius: calc(var(--leaf) * 1.3);
-    text-align: left;
-  }
-  .footer-contact {
-    display: grid;
-    justify-items: start;
-    gap: 0.5rem;
-    padding-left: calc(var(--leaf) * 0.4);
-    font-size: clamp(0.8125rem, 4.7vw, 1.25rem);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  .footer-contact a {
-    padding-block: 0.375rem;
-    text-decoration: underline 1px;
-    text-underline-offset: 6px;
-  }
-  .footer-contact a:hover { text-decoration-thickness: 2px; }
-  .footer-contact a:focus-visible { outline-color: var(--ink); }
-  /* The whole panel writes an email; the phone number lies above it. */
-  .footer-email::after { content: ""; position: absolute; inset: 0; }
-  .footer-phone { position: relative; z-index: 1; }
-  .footer-base {
-    display: grid;
-    gap: 3.5rem;
-    margin-top: 4rem;
-  }
-  .footer-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding-block: 0.5rem;
-    font-size: 1.0625rem;
-    color: #fff;
-    transition: color 0.3s;
-  }
-  .footer-link:hover {
-    color: var(--cornflower);
+  @keyframes piece-in { from { transform: translate(4.5em, -2.6em) rotate(220deg) scale(2.4); } }
+  @keyframes piece-lock { from { transform: translate(60%, -110%) rotate(75deg); } }
+  .footer-top { display: grid; gap: 1.75rem; }
+  .footer-statement { max-width: 9em; font-size: clamp(2.25rem, 11.4vw, 3.5rem); }
+  .footer-invite { max-width: 19em; font-size: 1.125rem; line-height: 1.5; color: var(--ash); text-wrap: balance; }
+  .footer-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; margin-top: 1.75rem; }
+  .footer-contact .btn { --height: clamp(2.75rem, 13.4vw, 3.25rem); min-width: 0; font-size: 1.0625rem; }
+  .footer-contact .btn-body { padding-inline: 0.5rem; }
+  .footer-value { display: none; }
+  .footer-base { display: grid; gap: 2.5rem; margin-top: 5rem; }
+  .footer-line { font-size: 1.0625rem; font-weight: 500; }
+  .footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+  .footer-link { display: inline-flex; align-items: center; gap: 0.3rem; padding-block: 0.5rem; font-size: 1rem; transition: color 0.25s; }
+  .footer-link:hover { color: var(--light-cornflower); }
+  .footer-legal { margin-top: 0.5rem; font-size: clamp(0.625rem, 3.3vw, 0.8125rem); color: var(--ash); white-space: nowrap; }
+
+  /* Room for the headline and both buttons side by side. */
+  @media (min-width: 75rem) {
+    .footer-top { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
+    .footer-top > div { padding-bottom: 0.5rem; }
   }
 
   /* Tablet */
@@ -664,9 +638,14 @@
     .about-statement { grid-column: 1 / -1; }
     /* The mark on the left, down to the end of the section; the story beside it. */
     .about-mark { width: calc(100% + var(--gutter)); height: min(58vw, 34rem); margin-right: 0; border-radius: 0 var(--leaf) 0 0; }
-    .footer-top { grid-template-columns: 1fr; }
-    .footer-leaf { margin-left: 25%; }
+    .footer-statement { font-size: clamp(3.5rem, 5.2vw, 6rem); }
+    .footer-invite { font-size: 1.25rem; }
+    .footer-contact { display: flex; }
+    .footer-contact .btn-body { padding-inline: 1.375rem; }
+    .footer-way { display: none; }
+    .footer-value { display: inline; }
     .footer-base { grid-template-columns: 1fr auto; }
+    .footer-nav { grid-template-columns: auto auto; column-gap: 5rem; }
   }
 
   /* Laptop and up */
@@ -704,13 +683,11 @@
     .launch-action > p { font-size: 1.1875rem; }
 
 
-    .footer { padding-top: 0; }
-    .footer-top { grid-template-columns: 1fr 44%; }
-    .footer-statement { padding-top: 10rem; font-size: clamp(2.625rem, 7vw, 7.25rem); }
-    /* Side by side; the number moves below only where the panel is too narrow for both. */
-    .footer-contact { display: flex; flex-wrap: wrap; gap: 0.5rem clamp(1.5rem, 2.5vw, 3rem); padding-left: clamp(0rem, 5vw - 3rem, 4rem); font-size: clamp(1rem, 1.25vw, 1.25rem); }
-    .footer-leaf { min-height: 40rem; margin-left: 0; padding: 10rem var(--bleed) 5rem 4rem; }
-    .footer-base { margin-top: 8rem; }
+    .footer .shell { padding-block: 7.5rem 1.5rem; }
+    .footer-base { margin-top: clamp(4rem, 11svh, 8rem); }
+    .footer-nav { column-gap: clamp(5rem, 9vw, 10rem); }
+    .footer-legal { font-size: 0.875rem; }
+    .footer-word { margin-top: 2.5rem; }
   }
 }
 
@@ -848,6 +825,31 @@
 @media (min-height: 42rem) {
   .hero-track { position: sticky; top: 0; }
   .about { border-top-right-radius: var(--leaf); }
+}
+
+/* Crossing over to SHASTRA (lib/cross-over.ts). The ground and the mark's place are those of SHASTRA's hero:
+   --hero-ground and .mark there. Narrow windows: the middle of the window, where SHASTRA picks it up. */
+.crossing { position: fixed; z-index: 100; inset: 0; overflow: clip; cursor: progress; }
+.crossing-ground { position: absolute; inset: 0; background: var(--pale-blue); }
+.crossing-mark {
+  --size: min(44svh, 70vw);
+  position: absolute;
+  left: 50%;
+  top: 50svh;
+  height: var(--size);
+  aspect-ratio: 768.82 / 820.28;
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) * -0.46863);
+  color: rgb(255 255 255 / 0.42);
+}
+@media (min-width: 60rem) {
+  .crossing-ground {
+    bottom: auto;
+    height: max(100svh, 36rem);
+    background:
+      radial-gradient(46% 60% at 71% 56%, color-mix(in srgb, var(--pale-blue) 50%, #fff), transparent),
+      var(--pale-blue);
+  }
+  .crossing-mark { --size: min(74svh, 44vw); left: 71%; top: calc(max(100svh, 36rem) * 0.53); }
 }
 
 @media (prefers-reduced-motion: reduce) {

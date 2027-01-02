@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowUpRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import Image from "next/image";
 import { useRef, type RefObject } from "react";
 import { ProductLink } from "@/components/product-link";
+import { ShastraMark } from "@/components/shastra-mark";
 import { Button, ButtonParts } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { navLinks, site } from "@/lib/site";
@@ -73,7 +74,7 @@ export default function MobileMenuPanel({ open, onOpenChange, trigger }: MobileM
             </a>
             <Button asChild className="w-full">
               <ProductLink>
-                <ButtonParts icon={<ArrowUpRight />}>Explore SHASTRA</ButtonParts>
+                <ButtonParts icon={<ShastraMark />}>Explore SHASTRA</ButtonParts>
               </ProductLink>
             </Button>
           </div>
